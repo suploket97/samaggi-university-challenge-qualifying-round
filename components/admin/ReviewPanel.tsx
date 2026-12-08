@@ -89,7 +89,7 @@ export function ReviewPanel({
               key={f}
               type="button"
               onClick={() => setFilter(f)}
-              className={cx("h-8 rounded-lg border px-3", filter === f ? "border-gold text-gold" : "border-line text-muted hover:text-white")}
+              className={cx("h-8 rounded-lg border px-3", filter === f ? "border-gold text-gold" : "border-line text-muted hover:text-fg")}
             >
               {label} <span className="tabular opacity-70">{counts[f]}</span>
             </button>
@@ -176,7 +176,7 @@ function Row({ g, busy, disabled, onMark }: { g: ReviewGroup; busy: boolean; dis
           ✘ Wrong
         </button>
         {g.override ? (
-          <button type="button" disabled={disabled} onClick={() => onMark(null)} className="h-9 rounded-lg px-2 text-sm text-muted hover:text-white" title="Back to automatic marking">
+          <button type="button" disabled={disabled} onClick={() => onMark(null)} className="h-9 rounded-lg px-2 text-sm text-muted hover:text-fg" title="Back to automatic marking">
             {busy ? "…" : "↺ Undo"}
           </button>
         ) : busy ? (

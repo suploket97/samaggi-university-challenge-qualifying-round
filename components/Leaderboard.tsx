@@ -48,10 +48,10 @@ export function Leaderboard({
         const medal = final && place === 1 ? "card-metal-gold"
           : final && place === 2 ? "card-metal-silver"
           : final && place === 3 ? "card-metal-bronze"
-          : r.rank === 1 ? "bg-gold text-ink" : "bg-panel-2 text-white";
+          : r.rank === 1 ? "bg-gold text-ink" : "bg-panel-2 text-fg";
         // On the final table the whole row carries the medal colour too.
         const rowTint = final && place !== null && place <= 3
-          ? { borderColor: ["#ffd700", "#c0c0c0", "#cd7f32"][place - 1], boxShadow: `0 0 24px ${["rgb(255 215 0 / .25)", "rgb(192 192 192 / .25)", "rgb(205 127 50 / .25)"][place - 1]}` }
+          ? { borderColor: ["#e0b544", "#9aa8b6", "#c08552"][place - 1], boxShadow: `0 0 24px ${["rgb(224 181 68 / .25)", "rgb(154 168 182 / .25)", "rgb(192 133 82 / .25)"][place - 1]}` }
           : undefined;
         return (
           <motion.li
@@ -79,7 +79,7 @@ export function Leaderboard({
                 {move > 0 ? `▲${move}` : `▼${-move}`}
               </span>
             ) : null}
-            <span className="relative w-24 text-right text-3xl text-white">
+            <span className="relative w-24 text-right text-3xl text-fg">
               <Odometer key={`${r.team_id}:${r.previous_score}:${r.score}`} from={r.previous_score ?? 0} value={r.score} delayMs={900} />
             </span>
           </motion.li>

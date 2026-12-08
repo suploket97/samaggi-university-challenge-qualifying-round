@@ -16,10 +16,10 @@ export function Button({
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: "sm" | "md" | "lg"; loading?: boolean }) {
   const v: Record<Variant, string> = {
-    primary: "bg-gold text-ink hover:brightness-110 shadow-[0_8px_24px_-8px_rgb(245_158_11/0.6)]",
-    secondary: "bg-panel-2 text-white border border-line hover:border-muted",
+    primary: "bg-gold text-ink hover:brightness-110 shadow-[0_8px_24px_-10px_rgb(11_45_74/0.45)]",
+    secondary: "bg-panel-2 text-fg border border-line hover:border-muted",
     danger: "bg-bad/15 text-bad border border-bad/40 hover:bg-bad/25",
-    ghost: "text-muted hover:text-white hover:bg-white/5",
+    ghost: "text-muted hover:text-fg hover:bg-fg/5",
     good: "bg-good text-ink hover:brightness-110",
   };
   const s = { sm: "h-9 px-3 text-sm", md: "h-11 px-5 text-base", lg: "h-14 px-7 text-lg" }[size];
@@ -64,15 +64,23 @@ export function LoadingDots({ className }: { className?: string }) {
 }
 
 /** Event name lockup: "Samaggi University Challenge" over "Qualifying Round". */
-export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
+export function Logo({ className, compact = false, onDark = false }: { className?: string; compact?: boolean; onDark?: boolean }) {
   return (
-    <span className={cx("inline-flex flex-col leading-none", className)}>
-      <span className="font-headline text-[1.15em]">
-        <span className="text-gold">Samaggi</span> University Challenge
+    <span className={cx("inline-flex items-center gap-[0.5em] leading-none", className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/crest.png"
+        alt=""
+        className={cx("h-[2.1em] w-[2.1em] shrink-0 object-contain", onDark && "rounded-full bg-ink p-[0.12em]")}
+      />
+      <span className="inline-flex flex-col">
+        <span className={cx("font-headline text-[0.9em]", onDark ? "text-ink" : "text-fg")}>
+          Samaggi <span className="font-medium">University Challenge</span>
+        </span>
+        {compact ? null : (
+          <span className={cx("mt-[0.35em] font-sans text-[0.42em] font-bold uppercase tracking-[0.3em]", onDark ? "text-ink/75" : "text-muted")}>Qualifying Round</span>
+        )}
       </span>
-      {compact ? null : (
-        <span className="mt-[0.3em] font-sans text-[0.42em] font-bold uppercase tracking-[0.3em] text-muted">Qualifying Round</span>
-      )}
     </span>
   );
 }
@@ -88,7 +96,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 const inputBase =
-  "rounded-xl border border-line bg-ink/60 text-white placeholder:text-muted/60 outline-none focus:border-gold focus:ring-2 focus:ring-gold/30";
+  "rounded-xl border border-line bg-ink/60 text-fg placeholder:text-muted/60 outline-none focus:border-gold focus:ring-2 focus:ring-gold/30";
 export const inputClass = `${inputBase} w-full h-12 px-4`;
 
 /**

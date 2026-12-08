@@ -12,7 +12,7 @@ export function StatusBadge({ status }: { status: "LIVE" | "FINISHED" }) {
       <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-good" /> Live
     </span>
   ) : (
-    <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-muted">Finished</span>
+    <span className="rounded-full bg-fg/10 px-2.5 py-0.5 text-xs font-semibold text-muted">Finished</span>
   );
 }
 
@@ -50,9 +50,9 @@ export function CompetitionList() {
             </thead>
             <tbody>
               {list.map((c) => (
-                <tr key={c.competition_id} className="border-b border-line/60 last:border-0 hover:bg-white/[0.03]">
+                <tr key={c.competition_id} className="border-b border-line/60 last:border-0 hover:bg-fg/[0.03]">
                   <td className="px-4 py-3 whitespace-nowrap">
-                    <Link href={`/admin/competitions/${encodeURIComponent(c.competition_id)}`} className="font-semibold text-white hover:text-gold">
+                    <Link href={`/admin/competitions/${encodeURIComponent(c.competition_id)}`} className="font-semibold text-fg hover:text-gold">
                       {dateLong(c.created_at)}
                     </Link>
                     <span className="block text-xs text-muted tabular">{clock(c.created_at)}</span>

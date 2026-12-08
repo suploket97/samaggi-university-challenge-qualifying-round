@@ -9,13 +9,13 @@ export function AdminShell({ children, title, actions }: { children: React.React
   const router = useRouter();
   return (
     <div className="min-h-dvh">
-      <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line/70 px-5 py-3">
-        <Link href="/admin"><Logo className="text-lg" /></Link>
-        <Link href="/admin" className="whitespace-nowrap text-sm text-muted hover:text-white">Rooms</Link>
-        <Link href="/admin/bank" className="whitespace-nowrap text-sm text-muted hover:text-white">Question bank</Link>
-        <Link href="/admin/competitions" className="whitespace-nowrap text-sm text-muted hover:text-white">Competition log</Link>
+      <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 bg-gold px-5 py-3 text-ink">
+        <Link href="/admin"><Logo className="text-lg" onDark /></Link>
+        <Link href="/admin" className="whitespace-nowrap text-sm text-ink/75 hover:text-ink">Rooms</Link>
+        <Link href="/admin/bank" className="whitespace-nowrap text-sm text-ink/75 hover:text-ink">Question bank</Link>
+        <Link href="/admin/competitions" className="whitespace-nowrap text-sm text-ink/75 hover:text-ink">Competition log</Link>
         <button
-          className="ml-auto text-sm text-muted hover:text-white"
+          className="ml-auto text-sm text-ink/75 hover:text-ink"
           onClick={async () => {
             await api("/api/admin/logout", { method: "POST" }).catch(() => {});
             router.refresh();

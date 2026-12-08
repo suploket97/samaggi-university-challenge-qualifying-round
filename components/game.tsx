@@ -9,14 +9,14 @@ import { cx } from "./ui";
  * (amber = your pick, emerald = correct at the reveal).
  */
 export function choiceColor(_id: string): string {
-  return "#e4e4e7";
+  return "#0b2d4a";
 }
 
 /** Inline style for a choice tile or button. `strength` > 0.3 marks a selected tile. */
 export function choiceTileStyle(_id: string, strength = 0.22): React.CSSProperties {
   return strength > 0.3
-    ? { backgroundColor: "rgba(245, 158, 11, 0.16)", borderColor: "#f59e0b" }
-    : { backgroundColor: "#131318", borderColor: "#2a2a33" };
+    ? { backgroundColor: "rgba(11, 45, 74, 0.08)", borderColor: "#0b2d4a" }
+    : { backgroundColor: "#ffffff", borderColor: "#d9d4c7" };
 }
 
 /** Grid columns for a set of choices on the big screen. */
@@ -35,7 +35,7 @@ export function Countdown({ remainingMs, totalSec, size = 120 }: { remainingMs: 
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
-        <circle cx="50" cy="50" r={r} fill="none" stroke="currentColor" strokeWidth="8" className="text-white/10" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="currentColor" strokeWidth="8" className="text-fg/10" />
         <circle
           cx="50" cy="50" r={r} fill="none" strokeWidth="8" strokeLinecap="round"
           stroke="currentColor"
@@ -57,7 +57,7 @@ export function Countdown({ remainingMs, totalSec, size = 120 }: { remainingMs: 
 export function TimerBar({ remainingMs, totalSec }: { remainingMs: number; totalSec: number }) {
   const frac = totalSec > 0 ? Math.max(0, Math.min(1, remainingMs / (totalSec * 1000))) : 0;
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+    <div className="h-2 w-full overflow-hidden rounded-full bg-fg/10">
       <div
         className={cx("h-full rounded-full transition-[width] duration-200 ease-linear", frac < 0.2 ? "bg-bad" : "bg-gold")}
         style={{ width: `${frac * 100}%` }}
@@ -141,7 +141,7 @@ export function ZoomOverlay({ src, onClose }: { src: string; onClose: () => void
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-black/95" onClick={onClose} role="dialog" aria-label="Picture">
       <div className="flex justify-end p-3">
-        <button className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold" onClick={onClose}>Close ✕</button>
+        <button className="rounded-full bg-ink/15 px-4 py-2 text-sm font-semibold text-ink" onClick={onClose}>Close ✕</button>
       </div>
       <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-2" style={{ touchAction: "pinch-zoom" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -177,19 +177,19 @@ export function StageChoice({
   return (
     <div
       className={cx(
-        "relative flex items-center overflow-hidden rounded-2xl border-2 text-white transition-all duration-500",
+        "relative flex items-center overflow-hidden rounded-2xl border-2 text-fg transition-all duration-500",
         dense ? "gap-2 p-2" : "gap-4 p-4 md:p-5",
         state === "locked" && "opacity-70",
         state === "wrong" && "opacity-25 grayscale",
         state === "correct" && "!border-good ring-4 ring-good/60 animate-glow scale-[1.02]",
       )}
-      style={state === "correct" ? { backgroundColor: "rgba(16, 185, 129, 0.22)" } : choiceTileStyle(choice.choice_id)}
+      style={state === "correct" ? { backgroundColor: "rgba(31, 122, 77, 0.14)" } : choiceTileStyle(choice.choice_id)}
     >
       {pct !== null ? (
-        <div className="absolute inset-y-0 left-0 bg-black/20 transition-[width] duration-1000" style={{ width: `${pct}%` }} />
+        <div className="absolute inset-y-0 left-0 bg-fg/10 transition-[width] duration-1000" style={{ width: `${pct}%` }} />
       ) : null}
       <ChoiceBadge id={choice.choice_id} className={cx("relative", dense ? "h-9 w-9 text-lg" : "h-12 w-12 text-2xl")} />
-      {choice.media_url ? <SafeImage src={choice.media_url} className={cx("relative shrink-0 bg-black/20 object-cover", dense ? "h-14 w-20" : "h-24 w-32 md:h-28 md:w-40")} /> : null}
+      {choice.media_url ? <SafeImage src={choice.media_url} className={cx("relative shrink-0 bg-fg/10 object-cover", dense ? "h-14 w-20" : "h-24 w-32 md:h-28 md:w-40")} /> : null}
       {choice.text ? <span className={cx("relative flex-1 font-display font-semibold leading-snug", dense ? "text-lg md:text-xl" : "text-2xl md:text-3xl")}>{choice.text}</span> : <span className="flex-1" />}
       {state === "correct" ? <span className={cx("relative text-good", dense ? "text-2xl" : "text-4xl")}>✔</span> : null}
       {count !== undefined ? <span className="relative font-mono text-2xl font-bold tabular">{count}</span> : null}

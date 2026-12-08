@@ -177,7 +177,7 @@ export function PhaseBadge({ phase }: { phase: string }) {
     LEADERBOARD: "bg-violet/20 text-violet",
     TIE_BREAK: "bg-gold/20 text-gold",
     QUALIFICATION_REVEAL: "bg-violet/20 text-violet",
-    ENDED: "bg-white/10 text-muted",
+    ENDED: "bg-fg/10 text-muted",
   };
-  return <span className={cx("rounded-full px-2.5 py-0.5 text-xs font-bold", color[phase] ?? "bg-white/10")}>{phase.replace(/_/g, " ")}</span>;
+  return <span className={cx("rounded-full px-2.5 py-0.5 text-xs font-bold", color[phase] ?? "bg-fg/10")}>{phase.replace(/_/g, " ")}</span>;
 }

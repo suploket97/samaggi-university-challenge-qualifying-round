@@ -463,13 +463,13 @@ export function QuestionEditor({
               const set = (patch: Partial<PairDraft>) => setPairs((ps) => ps.map((x) => (x.key === p.key ? { ...x, ...patch } : x)));
               return (
                 <li key={p.key} data-sortable-item={idx} className={cx("flex flex-wrap items-center gap-2 rounded-xl border border-line p-2 transition", pairSort.dragging === idx && "opacity-70 ring-2 ring-gold")}>
-                  <span {...pairSort.handleProps(idx)} className="grid h-9 w-5 shrink-0 select-none place-items-center rounded text-lg text-muted hover:text-white">{GRIP}</span>
+                  <span {...pairSort.handleProps(idx)} className="grid h-9 w-5 shrink-0 select-none place-items-center rounded text-lg text-muted hover:text-fg">{GRIP}</span>
                   <span className="w-6 shrink-0 font-display font-bold text-gold tabular">{i + 1}.</span>
                   <input className={inputCls("h-10 min-w-36 flex-1")} value={p.left} maxLength={200} onChange={(e) => set({ left: e.target.value })} placeholder={i === 0 ? "e.g. Japan" : "Item"} aria-label={`Pair ${i + 1} left`} />
                   <span className="text-muted">→</span>
                   <input
                     className={inputCls("h-10 min-w-36 flex-1")}
-                    style={{ borderColor: "rgb(16 185 129 / 0.5)" }}
+                    style={{ borderColor: "rgb(31 122 77 / 0.5)" }}
                     value={p.right}
                     maxLength={200}
                     onChange={(e) => set({ right: e.target.value })}
@@ -551,7 +551,7 @@ export function QuestionEditor({
               <li key={p.key} data-sortable-item={idx} className={cx("rounded-xl border border-line p-3 transition", partSort.dragging === idx && "opacity-70 ring-2 ring-gold")}>
                 {/* Line 1: the part's question gets the full width. */}
                 <div className="flex items-start gap-2">
-                  <span {...partSort.handleProps(idx)} className="grid h-10 w-6 shrink-0 select-none place-items-center rounded text-lg text-muted hover:text-white">{GRIP}</span>
+                  <span {...partSort.handleProps(idx)} className="grid h-10 w-6 shrink-0 select-none place-items-center rounded text-lg text-muted hover:text-fg">{GRIP}</span>
                   <span className="w-6 shrink-0 pt-2 font-display font-bold text-gold tabular">{i + 1}.</span>
                   <textarea
                     className={inputCls("block h-auto min-h-11 w-full min-w-0 flex-1 resize-y py-2.5 leading-snug")}
@@ -567,7 +567,7 @@ export function QuestionEditor({
                 <div className="mt-2 flex flex-wrap items-center gap-2 pl-14">
                   <input
                     className={inputCls("h-10 min-w-48 flex-1")}
-                    style={{ borderColor: "rgb(16 185 129 / 0.5)" }}
+                    style={{ borderColor: "rgb(31 122 77 / 0.5)" }}
                     value={p.answers}
                     maxLength={600}
                     onChange={(e) => setParts((ps) => ps.map((x) => (x.key === p.key ? { ...x, answers: e.target.value } : x)))}
@@ -626,7 +626,7 @@ export function QuestionEditor({
               <div key={i} className="flex gap-2">
                 <input
                   className={inputCls("h-11")}
-                  style={i === 0 ? { borderColor: "rgb(16 185 129 / 0.6)" } : undefined}
+                  style={i === 0 ? { borderColor: "rgb(31 122 77 / 0.6)" } : undefined}
                   value={a}
                   onChange={(e) => {
                     const v = e.target.value.slice(0, 200);
@@ -661,7 +661,7 @@ export function QuestionEditor({
             <button
               type="button"
               onClick={() => setTime(null)}
-              className={cx("h-9 rounded-lg border px-3 text-sm", time === null ? "border-gold bg-gold/15 text-gold" : "border-line text-muted hover:text-white")}
+              className={cx("h-9 rounded-lg border px-3 text-sm", time === null ? "border-gold bg-gold/15 text-gold" : "border-line text-muted hover:text-fg")}
             >
               Pack default ({packDefaultTime}s)
             </button>
@@ -670,7 +670,7 @@ export function QuestionEditor({
                 key={t}
                 type="button"
                 onClick={() => setTime(t)}
-                className={cx("h-9 min-w-12 rounded-lg border px-3 text-sm tabular", time === t ? "border-gold bg-gold/15 text-gold" : "border-line text-muted hover:text-white")}
+                className={cx("h-9 min-w-12 rounded-lg border px-3 text-sm tabular", time === t ? "border-gold bg-gold/15 text-gold" : "border-line text-muted hover:text-fg")}
               >
                 {t}s
               </button>
@@ -760,7 +760,7 @@ function ChoiceRow({
   const ref = useRef<HTMLInputElement>(null);
   return (
     <div className={cx("flex items-center gap-2 rounded-xl border p-2", choice.correct ? "border-good/70 bg-good/5" : "border-line")}>
-      <span {...handle} className="grid h-9 w-5 shrink-0 select-none place-items-center rounded text-lg text-muted hover:text-white">{GRIP}</span>
+      <span {...handle} className="grid h-9 w-5 shrink-0 select-none place-items-center rounded text-lg text-muted hover:text-fg">{GRIP}</span>
       {number !== undefined ? (
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gold font-display font-bold text-ink tabular">{number}</span>
       ) : (
@@ -779,12 +779,12 @@ function ChoiceRow({
         onChange={(e) => onChange({ text: e.target.value.slice(0, 200) })}
         placeholder={choice.media_url ? "Caption (optional)" : number !== undefined ? `Item ${number}` : `Choice ${letter}`}
       />
-      <button type="button" className="shrink-0 rounded-lg px-2 py-2 text-sm text-muted hover:bg-white/5 hover:text-white" onClick={() => ref.current?.click()} title="Add a picture to this choice">
+      <button type="button" className="shrink-0 rounded-lg px-2 py-2 text-sm text-muted hover:bg-fg/5 hover:text-fg" onClick={() => ref.current?.click()} title="Add a picture to this choice">
         {uploading ? <Spinner className="h-4 w-4" /> : "🖼"}
       </button>
       <input ref={ref} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) onUpload(f); e.target.value = ""; }} />
       {number === undefined ? (
-        <label className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2 py-2 text-sm hover:bg-white/5">
+        <label className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2 py-2 text-sm hover:bg-fg/5">
           <input
             type={single ? "radio" : "checkbox"}
             checked={choice.correct}

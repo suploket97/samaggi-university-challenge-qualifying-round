@@ -3,6 +3,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api, ApiError, loadSession, saveSession, type TeamSession } from "@/lib/client/api";
 import { Button, ErrorNote, Field, Logo, inputClass } from "@/components/ui";
+import { ShapeBand } from "@/components/brand";
 
 function JoinForm() {
   const router = useRouter();
@@ -61,6 +62,7 @@ function JoinForm() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-10">
+      <ShapeBand size={48} className="-mx-5 mb-8" />
       <Logo className="text-2xl" />
       <h1 className="mt-8 font-headline text-4xl font-bold">Join the quiz</h1>
       {gone ? (
@@ -110,7 +112,7 @@ function JoinForm() {
 
       <div className="mt-8 border-t border-line pt-5">
         {!moveOpen ? (
-          <button type="button" className="text-sm text-muted underline underline-offset-4 hover:text-white" onClick={() => setMoveOpen(true)}>
+          <button type="button" className="text-sm text-muted underline underline-offset-4 hover:text-fg" onClick={() => setMoveOpen(true)}>
             Already playing, but your device stopped working? Use the code from the host
           </button>
         ) : (

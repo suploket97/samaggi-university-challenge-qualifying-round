@@ -266,8 +266,8 @@ function Screen({
       const map = {
         CORRECT: { icon: "✔️", title: "CORRECT", cls: "bg-good text-ink" },
         PARTIAL: { icon: "➗", title: "PARTLY RIGHT", cls: "bg-partial text-ink" },
-        INCORRECT: { icon: "❌", title: "INCORRECT", cls: "bg-bad text-white" },
-        NO_ANSWER: { icon: "💤", title: "NO ANSWER", cls: "bg-panel-2 text-white" },
+        INCORRECT: { icon: "❌", title: "INCORRECT", cls: "bg-gold text-ink" },
+        NO_ANSWER: { icon: "💤", title: "NO ANSWER", cls: "bg-panel-2 text-fg" },
         VOIDED: { icon: "🚫", title: "VOIDED", cls: "bg-panel-2 text-bad" },
       }[view.outcome];
       const parts =
@@ -289,7 +289,7 @@ function Screen({
           <p className="text-sm uppercase tracking-[0.3em] text-muted">Your position</p>
           <p className="mt-4 font-mono text-8xl font-black text-gold tabular animate-pop">{view.rank ? `#${view.rank}${view.shared ? "=" : ""}` : "–"}</p>
           <p className="mt-2 text-muted">of {view.team_count} teams</p>
-          {view.shared ? <p className="mt-3 max-w-xs text-sm text-white/80">Level on score with another team. If it matters for qualifying, the tie-break decides.</p> : null}
+          {view.shared ? <p className="mt-3 max-w-xs text-sm text-fg/80">Level on score with another team. If it matters for qualifying, the tie-break decides.</p> : null}
           {view.movement ? (
             <p className={cx("mt-4 font-bold", view.movement > 0 ? "text-good" : "text-bad")}>
               {view.movement > 0 ? `▲ up ${view.movement}` : `▼ down ${-view.movement}`}
@@ -307,7 +307,7 @@ function Screen({
         <Centered>
           <p className="text-sm uppercase tracking-[0.3em] text-gold">Tie-break at the cut</p>
           <p className="mt-4 font-headline text-5xl animate-pop">{view.in_tie ? "You're in it!" : "Look at the big screen"}</p>
-          <p className="mt-4 max-w-xs text-white/80">
+          <p className="mt-4 max-w-xs text-fg/80">
             {view.in_tie
               ? `Your team is one of the teams level on ${view.score} points at the cut. Correct answers decide, then time. Watch the big screen.`
               : `Some teams are level on ${view.score} points at the cut. Correct answers decide, then time.`}
@@ -321,17 +321,17 @@ function Screen({
           <Particles tone="gold" count={30} />
           <div className="relative text-7xl animate-pop">🏆</div>
           <p className="text-metal-gold relative mt-6 font-headline text-6xl animate-rise">Qualified</p>
-          <p className="relative mt-3 text-lg font-semibold text-[#ffe99a]">
+          <p className="relative mt-3 text-lg font-semibold text-[#f2d27a]">
             You finished <span className="font-mono">#{view.rank}</span>. You&apos;re through!
           </p>
         </div>
       ) : (
-        <div className="-mx-4 -my-5 flex flex-1 flex-col items-center justify-center border-t-4 border-bad bg-ink px-6 text-center text-white">
+        <div className="-mx-4 -my-5 flex flex-1 flex-col items-center justify-center border-t-4 border-bad bg-ink px-6 text-center text-fg">
           <div className="text-7xl grayscale">🍺</div>
           <p className="mt-6 font-headline text-6xl text-bad animate-rise">Eliminated</p>
-          <p className="mt-3 text-lg text-white/80">You finished {view.rank ? `#${view.rank}` : "outside the top"}. Good game!</p>
+          <p className="mt-3 text-lg text-fg/80">You finished {view.rank ? `#${view.rank}` : "outside the top"}. Good game!</p>
           {view.tie_reason ? (
-            <p className="mt-4 max-w-xs rounded-xl bg-white/10 px-4 py-3 text-sm text-white/85">
+            <p className="mt-4 max-w-xs rounded-xl bg-fg/10 px-4 py-3 text-sm text-fg/85">
               {view.tie_reason.by === "CORRECT"
                 ? `Same score as the last team through, but ${view.tie_reason.behind} fewer correct answer${view.tie_reason.behind === 1 ? "" : "s"}.`
                 : `Same score and correct answers as the last team through, but ${formatTieTime(view.tie_reason.behind_ms)} slower in total.`}
@@ -375,7 +375,7 @@ function ResultPanel({
       {parts ? (
         <ul className="mt-5 w-full max-w-xs space-y-1.5 text-left">
           {parts.map((p, i) => (
-            <li key={i} className="flex items-center gap-2 rounded-xl bg-black/15 px-3 py-2 text-sm font-semibold">
+            <li key={i} className="flex items-center gap-2 rounded-xl bg-fg/7 px-3 py-2 text-sm font-semibold">
               <span className="w-5 text-center">{p.ok ? "✔" : "✘"}</span>
               <span className="min-w-0 flex-1 truncate">{i + 1}. {p.prompt}</span>
               <span className="tabular opacity-80">{p.ok ? `+${p.points}` : "0"}</span>
@@ -384,7 +384,7 @@ function ResultPanel({
         </ul>
       ) : null}
       {rank ? (
-        <p className="mt-8 rounded-full bg-black/15 px-5 py-2 font-semibold">
+        <p className="mt-8 rounded-full bg-fg/7 px-5 py-2 font-semibold">
           You&apos;re #{rank} of {teamCount}
         </p>
       ) : null}
@@ -415,7 +415,7 @@ function AnswerScreen({
         <span>
           Question {q.index + 1} / {q.total}
         </span>
-        <span className="font-mono text-lg font-bold tabular text-white">{Math.ceil(remainingMs / 1000)}s</span>
+        <span className="font-mono text-lg font-bold tabular text-fg">{Math.ceil(remainingMs / 1000)}s</span>
       </div>
       <TimerBar remainingMs={remainingMs} totalSec={q.time_limit_sec} />
       <p className={cx("mt-4 whitespace-pre-line break-words font-display font-semibold leading-snug", phoneQuestionSize(q.question_text))}>{q.question_text}</p>
@@ -445,7 +445,7 @@ function AnswerScreen({
               disabled={sending}
               onClick={() => onSubmit([c.choice_id])}
               className={cx(
-                "flex gap-3 rounded-2xl border-2 p-3 text-left text-white shadow-lg transition active:scale-[0.97]",
+                "flex gap-3 rounded-2xl border-2 p-3 text-left text-fg shadow-lg transition active:scale-[0.97]",
                 choices.length > 12 ? "min-h-12" : "min-h-16",
                 c.media_url ? "flex-col items-stretch" : "items-center",
               )}
@@ -455,7 +455,7 @@ function AnswerScreen({
                 <ChoiceBadge id={c.choice_id} />
                 {c.text ? <span className="text-lg font-semibold leading-tight">{c.text}</span> : null}
               </span>
-              {c.media_url ? <SafeImage src={c.media_url} className="aspect-[4/3] w-full rounded-xl bg-black/20 object-cover" /> : null}
+              {c.media_url ? <SafeImage src={c.media_url} className="aspect-[4/3] w-full rounded-xl bg-fg/10 object-cover" /> : null}
             </button>
           ))}
         </div>
@@ -479,7 +479,7 @@ function AnswerScreen({
               )}
             >
               <span className="text-5xl font-black">{i === 0 ? "✔" : "✘"}</span>
-              <span className="break-words text-2xl font-bold text-white">{c.text || (i === 0 ? "True" : "False")}</span>
+              <span className="break-words text-2xl font-bold text-fg">{c.text || (i === 0 ? "True" : "False")}</span>
             </button>
           ))}
         </div>
@@ -510,15 +510,15 @@ function AnswerScreen({
                 onClick={() => toggle(c.choice_id)}
                 aria-pressed={on}
                 className={cx(
-                  "flex min-h-14 items-center gap-3 rounded-2xl border-2 p-3 text-left text-white transition active:scale-[0.98]",
+                  "flex min-h-14 items-center gap-3 rounded-2xl border-2 p-3 text-left text-fg transition active:scale-[0.98]",
                   on ? "ring-2 ring-gold" : "opacity-80",
                 )}
                 style={choiceTileStyle(c.choice_id, on ? 0.45 : 0.18)}
               >
                 <ChoiceBadge id={c.choice_id} />
-                {c.media_url ? <SafeImage src={c.media_url} className="h-16 min-w-0 flex-1 rounded-lg bg-black/20 object-cover" /> : null}
+                {c.media_url ? <SafeImage src={c.media_url} className="h-16 min-w-0 flex-1 rounded-lg bg-fg/10 object-cover" /> : null}
                 {c.text ? <span className="flex-1 text-lg font-semibold leading-tight">{c.text}</span> : null}
-                <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-white text-lg", on && "bg-white text-ink")}>{on ? "✓" : ""}</span>
+                <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-fg text-lg", on && "bg-fg text-ink")}>{on ? "✓" : ""}</span>
               </button>
             );
           })}
@@ -662,7 +662,7 @@ function OrderingForm({ q, header, onSubmit, sending }: { q: PublicQuestion; hea
               <span {...sort.handleProps(idx)} className="grid h-11 w-8 shrink-0 select-none place-items-center rounded-lg text-2xl text-gold/80">{GRIP}</span>
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gold font-bold text-ink tabular">{pos + 1}</span>
               <button type="button" className="flex min-w-0 flex-1 items-center gap-2 py-1 text-left" onClick={() => setOrder((o) => o.filter((x) => x !== c.choice_id))}>
-                {c.media_url ? <SafeImage src={c.media_url} className="h-12 w-16 shrink-0 rounded-lg bg-black/20 object-cover" /> : null}
+                {c.media_url ? <SafeImage src={c.media_url} className="h-12 w-16 shrink-0 rounded-lg bg-fg/10 object-cover" /> : null}
                 <span className="min-w-0 break-words text-lg font-semibold leading-tight">{c.text}</span>
               </button>
             </li>
@@ -689,7 +689,7 @@ function OrderingForm({ q, header, onSubmit, sending }: { q: PublicQuestion; hea
               onClick={() => setOrder((o) => [...o, c.choice_id])}
               className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-line bg-panel p-3 text-left transition active:scale-[0.98]"
             >
-              {c.media_url ? <SafeImage src={c.media_url} className="h-12 w-16 shrink-0 rounded-lg bg-black/20 object-cover" /> : null}
+              {c.media_url ? <SafeImage src={c.media_url} className="h-12 w-16 shrink-0 rounded-lg bg-fg/10 object-cover" /> : null}
               <span className="min-w-0 flex-1 break-words text-lg font-semibold leading-tight">{c.text}</span>
               <span className="text-xl text-gold">＋</span>
             </button>
@@ -711,7 +711,7 @@ function OrderingForm({ q, header, onSubmit, sending }: { q: PublicQuestion; hea
 }
 
 /** One colour per pair, so a matched item and its partner are easy to spot. */
-const PAIR_COLORS = ["#f59e0b", "#38bdf8", "#a78bfa", "#34d399", "#f472b6", "#fb923c", "#22d3ee", "#facc15", "#c084fc", "#4ade80"];
+const PAIR_COLORS = ["#0b2d4a", "#a8661e", "#2f6fa3", "#1f7a4d", "#7a3e8c", "#1d6b73", "#5b6a1e", "#6e4210", "#3d4f60", "#9c2e6b"];
 
 /**
  * MATCHING: tap an item, then tap its match in the tray at the bottom. Matched
@@ -752,7 +752,7 @@ function MatchingForm({ q, header, onSubmit, sending }: { q: PublicQuestion; hea
                 tabIndex={0}
                 onClick={() => setActive(i)}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setActive(i)}
-                className={cx("rounded-2xl border-2 p-3 transition", on ? "border-white bg-white/5" : pick ? "" : "border-line bg-panel")}
+                className={cx("rounded-2xl border-2 p-3 transition", on ? "border-fg bg-fg/5" : pick ? "" : "border-line bg-panel")}
                 style={pick && !on ? { borderColor: color, backgroundColor: `${color}1a` } : undefined}
               >
                 <span className="flex items-baseline gap-2">
@@ -768,7 +768,7 @@ function MatchingForm({ q, header, onSubmit, sending }: { q: PublicQuestion; hea
                       <button
                         type="button"
                         aria-label="Clear this match"
-                        className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-muted hover:text-white"
+                        className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-muted hover:text-fg"
                         onClick={(e) => {
                           e.stopPropagation();
                           setPicks((ps) => ps.map((p, j) => (j === i ? "" : p)));
@@ -779,7 +779,7 @@ function MatchingForm({ q, header, onSubmit, sending }: { q: PublicQuestion; hea
                       </button>
                     </>
                   ) : (
-                    <span className={cx("text-sm", on ? "text-white" : "text-muted")}>{on ? "Now tap its match below ↓" : "Tap to match"}</span>
+                    <span className={cx("text-sm", on ? "text-fg" : "text-muted")}>{on ? "Now tap its match below ↓" : "Tap to match"}</span>
                   )}
                 </span>
               </div>
@@ -792,7 +792,7 @@ function MatchingForm({ q, header, onSubmit, sending }: { q: PublicQuestion; hea
         <p className="mb-2 text-xs text-muted">
           {active !== null ? (
             <>
-              Match for <b className="text-white">{active + 1}. {lefts[active]}</b>
+              Match for <b className="text-fg">{active + 1}. {lefts[active]}</b>
             </>
           ) : (
             "All matched. Tap an item above to change it."

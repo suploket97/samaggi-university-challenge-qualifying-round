@@ -5,7 +5,7 @@ import { cx } from "./ui";
 /**
  * Odometer-style number: each digit is a vertical wheel that rolls forward
  * from the old value to the new one, lower digits taking a little longer,
- * like a mechanical counter. Share Tech Mono keeps every digit the same width.
+ * like a mechanical counter. Tabular figures keep every digit the same width.
  *
  * Remount it (via `key`) when a new from→to pair arrives, so it never rolls backwards.
  */
