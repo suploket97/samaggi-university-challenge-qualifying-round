@@ -41,7 +41,7 @@ const VERDICT_STYLE: Record<Verdict, string> = {
   CORRECT: "bg-good/15 text-good",
   PARTIAL: "bg-sky/15 text-sky",
   WRONG: "bg-bad/15 text-bad",
-  NO_ANSWER: "bg-white/10 text-muted",
+  NO_ANSWER: "bg-fg/10 text-muted",
   LOCKED_OUT: "bg-bad/25 text-bad",
 };
 
@@ -93,7 +93,7 @@ export function CompetitionView({ id }: { id: string }) {
     return (
       <AdminShell title="Competition log">
         <ErrorNote>{error}</ErrorNote>
-        <Link href="/admin/competitions" className="mt-4 inline-block text-sm text-muted hover:text-white">← All competitions</Link>
+        <Link href="/admin/competitions" className="mt-4 inline-block text-sm text-muted hover:text-fg">← All competitions</Link>
       </AdminShell>
     );
   }
@@ -151,7 +151,7 @@ export function CompetitionView({ id }: { id: string }) {
         </>
       }
     >
-      <Link href="/admin/competitions" className="mb-3 inline-block text-sm text-muted hover:text-white">← All competitions</Link>
+      <Link href="/admin/competitions" className="mb-3 inline-block text-sm text-muted hover:text-fg">← All competitions</Link>
 
       <Card className="mb-5 flex flex-wrap items-center gap-x-8 gap-y-3 p-4 text-sm">
         <StatusBadge status={c.status} />
@@ -182,7 +182,7 @@ export function CompetitionView({ id }: { id: string }) {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={cx("h-10 rounded-xl border px-4 text-sm font-semibold transition", tab === t ? "border-gold bg-gold text-ink" : "border-line text-muted hover:text-white")}
+            className={cx("h-10 rounded-xl border px-4 text-sm font-semibold transition", tab === t ? "border-gold bg-gold text-ink" : "border-line text-muted hover:text-fg")}
           >
             {label}
           </button>
@@ -312,7 +312,7 @@ function TeamsTab({ d, teamId, setTeamId }: { d: CompetitionDetail; teamId: stri
               <li key={t.team_id}>
                 <button
                   onClick={() => pick(t.team_id)}
-                  className={cx("flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm", current === t.team_id ? "bg-gold/15 text-white" : "text-muted hover:bg-white/5 hover:text-white")}
+                  className={cx("flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-sm", current === t.team_id ? "bg-gold/15 text-fg" : "text-muted hover:bg-fg/5 hover:text-fg")}
                 >
                   <span className="w-7 font-mono text-xs tabular">{r ? `#${r.rank}` : "–"}</span>
                   <span className="min-w-0 flex-1 truncate font-semibold">{t.name}</span>
@@ -335,7 +335,7 @@ function TeamsTab({ d, teamId, setTeamId }: { d: CompetitionDetail; teamId: stri
                 href={`/admin/competitions/${encodeURIComponent(d.competition.competition_id)}/print?kind=team&team=${encodeURIComponent(team.team_id)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg border border-line px-3 py-1.5 text-sm text-muted hover:text-white"
+                className="rounded-lg border border-line px-3 py-1.5 text-sm text-muted hover:text-fg"
               >
                 🖨 Print this team&apos;s answers
               </a>
@@ -346,7 +346,7 @@ function TeamsTab({ d, teamId, setTeamId }: { d: CompetitionDetail; teamId: stri
             </div>
             <div className="mb-4 flex flex-wrap gap-2 text-sm">
               {([["all", "All questions"], ["notright", "Not fully right"], ["flags", "Anti-cheat"]] as const).map(([f, label]) => (
-                <button key={f} onClick={() => setFilter(f)} className={cx("h-8 rounded-lg border px-3", filter === f ? "border-gold text-gold" : "border-line text-muted hover:text-white")}>
+                <button key={f} onClick={() => setFilter(f)} className={cx("h-8 rounded-lg border px-3", filter === f ? "border-gold text-gold" : "border-line text-muted hover:text-fg")}>
                   {label}
                 </button>
               ))}
@@ -360,10 +360,10 @@ function TeamsTab({ d, teamId, setTeamId }: { d: CompetitionDetail; teamId: stri
                     {a?.answered ? (
                       <span className="tabular">
                         Sent {clock(a.received_at, true)} · {seconds(a.elapsed_ms)} after the question opened
-                        {order ? <> · <b className="text-white">{orderLabel(order)}</b> to answer</> : null}
+                        {order ? <> · <b className="text-fg">{orderLabel(order)}</b> to answer</> : null}
                       </span>
                     ) : null}
-                    {a ? <span className="ml-auto font-mono text-sm text-white tabular">{a.points} pts{a.speed_bonus ? ` (incl. +${a.speed_bonus} speed)` : ""}</span> : null}
+                    {a ? <span className="ml-auto font-mono text-sm text-fg tabular">{a.points} pts{a.speed_bonus ? ` (incl. +${a.speed_bonus} speed)` : ""}</span> : null}
                   </div>
                   <p className="line-clamp-2 whitespace-pre-line text-sm text-muted">{q.question.question_text}</p>
                   {a?.answered ? <p className="mt-2 whitespace-pre-line break-words font-display text-lg font-semibold">{answerText(q.question, a)}</p> : null}
@@ -418,7 +418,7 @@ function QuestionCard({ q }: { q: CompetitionQuestion }) {
           <span className="min-w-0 flex-1 truncate text-sm">{q.question.question_text}</span>
           {q.revealed_at ? (
             <span className="flex items-center gap-2 text-xs text-muted tabular">
-              <span className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-white/10 sm:block">
+              <span className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-fg/10 sm:block">
                 <span className="block h-full bg-good" style={{ width: `${pct ?? 0}%` }} />
               </span>
               {s?.correct}/{s?.answered} correct
@@ -494,7 +494,7 @@ function QuestionCard({ q }: { q: CompetitionQuestion }) {
                 <button
                   key={k}
                   onClick={() => setSortBy(k)}
-                  className={cx("h-7 rounded-lg border px-2.5", sortBy === k ? "border-gold text-gold" : "border-line text-muted hover:text-white")}
+                  className={cx("h-7 rounded-lg border px-2.5", sortBy === k ? "border-gold text-gold" : "border-line text-muted hover:text-fg")}
                 >
                   {label}
                 </button>
@@ -556,7 +556,7 @@ function TimelineTab({ d }: { d: CompetitionDetail }) {
             <span className="font-mono text-xs text-muted tabular">{clock(t.at, true)}</span>
             <span className="font-mono text-xs text-gold">{t.question_index !== null ? `Q${t.question_index + 1}` : ""}</span>
             <span className={cx(t.warn && "text-bad")}>
-              {t.team ? <b className="mr-1.5 text-white">{t.team}</b> : null}
+              {t.team ? <b className="mr-1.5 text-fg">{t.team}</b> : null}
               {t.text}
             </span>
           </li>

@@ -41,9 +41,9 @@ export function AdminLogin() {
         <p className="mt-1 text-xs text-muted/70 tabular">Version {APP_VERSION}</p>
         <p className="mt-4 leading-relaxed">{setupProblem.message}.</p>
         <ol className="mt-4 list-decimal space-y-1 pl-5 text-sm text-muted">
-          <li>In Vercel, open <b className="text-white">this</b> project (each Vercel Drop upload creates a new project).</li>
-          <li>Go to the <b className="text-white">Storage</b> tab and connect both Supabase and Upstash for Redis to it.</li>
-          <li>Go to <b className="text-white">Deployments</b> → ⋯ → <b className="text-white">Redeploy</b>, wait for it to finish, then reload this page.</li>
+          <li>In Vercel, open <b className="text-fg">this</b> project (each Vercel Drop upload creates a new project).</li>
+          <li>Go to the <b className="text-fg">Storage</b> tab and connect both Supabase and Upstash for Redis to it.</li>
+          <li>Go to <b className="text-fg">Deployments</b> → ⋯ → <b className="text-fg">Redeploy</b>, wait for it to finish, then reload this page.</li>
         </ol>
         <div className="mt-6 rounded-xl border border-line bg-panel p-4 text-sm">
           <p className="font-semibold">Database settings this project has right now:</p>

@@ -11,6 +11,7 @@ import { TieBreakReveal } from "@/components/TieBreak";
 import { QrCode } from "@/components/QrCode";
 import { Particles } from "@/components/Particles";
 import type { MediaControl, ScoreRow } from "@/lib/game/types";
+import { ShapeBand } from "@/components/brand";
 
 interface PublicStatus {
   phase: string;
@@ -44,7 +45,8 @@ export default function StagePage() {
 
   return (
     <div className="no-select flex h-dvh flex-col overflow-hidden">
-      <header className="flex items-center justify-between px-8 py-4">
+      {view.screen === "LOBBY" ? <ShapeBand size={72} /> : null}
+      <header className="flex items-center justify-between border-b-2 border-sand bg-panel px-8 py-4">
         <Logo className="text-2xl" />
         <div className="flex items-center gap-6 text-muted">
           {snapshot.current_question && view.screen !== "LOBBY" ? (
@@ -53,13 +55,13 @@ export default function StagePage() {
             </span>
           ) : null}
           {view.screen !== "LOBBY" ? (
-            <span className="rounded-lg border border-line px-3 py-1 font-mono font-bold tracking-widest text-white">{code}</span>
+            <span className="rounded-lg border border-line px-3 py-1 font-mono font-bold tracking-widest text-fg">{code}</span>
           ) : null}
           <ConnectionDot connected={room.connected} />
           <FullscreenButton />
         </div>
       </header>
-      <main className="min-h-0 flex-1 px-8 pb-8">
+      <main className="min-h-0 flex-1 px-8 pb-8 pt-6">
         <StageScreen view={view} status={status} joinUrl={joinUrl} code={code} standings={snapshot.leaderboard} media={snapshot.media ?? null} />
       </main>
     </div>
@@ -73,7 +75,7 @@ function Full({ children }: { children: React.ReactNode }) {
 function FullscreenButton() {
   return (
     <button
-      className="rounded-lg px-2 py-1 text-sm hover:bg-white/10"
+      className="rounded-lg px-2 py-1 text-sm hover:bg-fg/10"
       onClick={() => {
         if (document.fullscreenElement) void document.exitFullscreen();
         else void document.documentElement.requestFullscreen?.();
@@ -106,7 +108,7 @@ function StageScreen({
         <div className="grid h-full grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div className="flex flex-col justify-center">
             <p className="font-headline text-3xl text-muted">Join on your phone at</p>
-            <p className="mt-2 break-all font-display text-3xl font-semibold text-white">{joinUrl.replace(/^https?:\/\//, "").replace(/\?code=.*/, "")}</p>
+            <p className="mt-2 break-all font-display text-3xl font-semibold text-fg">{joinUrl.replace(/^https?:\/\//, "").replace(/\?code=.*/, "")}</p>
             <p className="mt-8 font-headline text-2xl text-muted">Room code</p>
             <p className="font-headline text-[9rem] font-black leading-none tracking-[0.12em] text-gold">{code}</p>
             <div className="mt-8 flex items-center gap-6">
@@ -184,7 +186,7 @@ function StageScreen({
               <FitText as="ul" fill watch={q.choices.map((c) => c.text).join("\n")} max={34} min={14} className={cx("grid content-center gap-[0.4em]", q.choices.length > 6 && !hasMedia && "grid-cols-2")}>
                 {q.choices.map((c) => (
                   <li key={c.choice_id} className="flex items-center gap-[0.6em] rounded-2xl border-2 border-line bg-panel/70 px-[0.7em] py-[0.4em]">
-                    {c.media_url ? <SafeImage src={c.media_url} className="h-[2.4em] w-[3.2em] shrink-0 rounded-lg bg-black/20 object-cover" /> : null}
+                    {c.media_url ? <SafeImage src={c.media_url} className="h-[2.4em] w-[3.2em] shrink-0 rounded-lg bg-fg/10 object-cover" /> : null}
                     <span className="min-w-0 flex-1 break-words font-display font-semibold leading-snug">{c.text}</span>
                   </li>
                 ))}
@@ -265,7 +267,7 @@ function StageScreen({
             max={48}
             min={16}
             maxHeight={view.sub_reveal ? "20vh" : "26vh"}
-            className="shrink-0 whitespace-pre-line break-words font-display font-bold leading-snug text-white/80"
+            className="shrink-0 whitespace-pre-line break-words font-display font-bold leading-snug text-fg/80"
           >
             {q.question_text}
           </FitText>
@@ -288,8 +290,8 @@ function StageScreen({
                   {view.sequence_reveal.map((it, i) => (
                     <li key={i} className="flex items-center gap-[0.6em] rounded-2xl border-2 border-good/50 bg-good/10 px-[0.7em] py-[0.3em] animate-rise" style={{ animationDelay: `${i * 140}ms` }}>
                       <span className="grid h-[1.6em] w-[1.6em] shrink-0 place-items-center rounded-lg bg-good font-display font-bold text-ink tabular">{i + 1}</span>
-                      {it.media_url ? <SafeImage src={it.media_url} className="h-[2.2em] w-[3em] shrink-0 rounded-lg bg-black/20 object-cover" /> : null}
-                      <span className="min-w-0 flex-1 break-words font-display font-bold leading-snug text-white">{it.text}</span>
+                      {it.media_url ? <SafeImage src={it.media_url} className="h-[2.2em] w-[3em] shrink-0 rounded-lg bg-fg/10 object-cover" /> : null}
+                      <span className="min-w-0 flex-1 break-words font-display font-bold leading-snug text-fg">{it.text}</span>
                       <span className="shrink-0 text-right">
                         <span className="block font-mono text-[0.7em] font-bold tabular">
                           {it.correct_teams}/{view.answered_team_count}
@@ -404,9 +406,9 @@ function StageScreen({
         <div className="bg-metal-gold relative -mx-8 -mb-8 flex h-[calc(100%+2rem)] flex-col items-center justify-center gap-8 overflow-hidden text-center">
           <Particles tone="gold" count={56} />
           <div className="relative animate-rise">
-            <p className="font-headline text-4xl text-[#ffe99a]">Top of the qualifying round</p>
+            <p className="font-headline text-4xl text-[#f2d27a]">Top of the qualifying round</p>
             <p className="text-metal-gold mt-2 font-headline text-[8rem] leading-none">{champion.name}</p>
-            <p className="mt-3 font-mono text-4xl text-[#ffe99a]">{champion.score} pts</p>
+            <p className="mt-3 font-mono text-4xl text-[#f2d27a]">{champion.score} pts</p>
           </div>
           {runnersUp.length ? (
             <div className="relative flex flex-wrap justify-center gap-4">
@@ -419,7 +421,7 @@ function StageScreen({
               ))}
             </div>
           ) : null}
-          <p className="relative font-headline text-3xl text-muted">Thanks for playing</p>
+          <p className="relative font-headline text-3xl text-[#c9d3dd]">Thanks for playing</p>
         </div>
       );
     }

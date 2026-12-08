@@ -54,7 +54,7 @@ export function TieBreakReveal({ tb }: { tb: TieBreakPayload }) {
                 {r.correct_count}
               </span>
               <span
-                className={cx("text-center font-mono text-4xl tabular animate-pop", usesTime ? "text-white" : "text-muted/50")}
+                className={cx("text-center font-mono text-4xl tabular animate-pop", usesTime ? "text-fg" : "text-muted/50")}
                 style={delay(usesTime ? 2.2 + i * 0.15 : 1.4 + i * 0.15)}
               >
                 {formatTieTime(r.total_correct_time_ms)}

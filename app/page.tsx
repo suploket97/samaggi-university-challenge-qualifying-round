@@ -1,15 +1,19 @@
 import Link from "next/link";
+import { Crest, ShapeBand } from "@/components/brand";
 
 const cards = [
-  { href: "/play", title: "Join a quiz", body: "On your phone. Enter the room code shown on the big screen.", cta: "Play", accent: "from-gold/25" },
-  { href: "/stage", title: "Big screen", body: "For the projector or TV. Shows questions, timer and leaderboard.", cta: "Open stage", accent: "from-sky/20" },
+  { href: "/play", title: "Join a quiz", body: "On your phone. Enter the room code shown on the big screen.", cta: "Play", accent: "from-sand" },
+  { href: "/stage", title: "Big screen", body: "For the projector or TV. Shows questions, timer and leaderboard.", cta: "Open stage", accent: "from-panel-2" },
   { href: "/admin", title: "Host", body: "Run the game, manage question packs and import from CSV or Excel.", cta: "Host login", accent: "from-panel-2" },
 ];
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col justify-center px-5 py-12">
-      <h1 className="font-headline text-6xl md:text-8xl">
+    <>
+    <ShapeBand size={72} />
+    <main className="mx-auto flex min-h-[calc(100dvh-144px)] max-w-5xl flex-col justify-center px-5 py-12">
+      <Crest size={120} className="mb-6" />
+      <h1 className="font-headline text-5xl md:text-7xl">
         <span className="text-gold">Samaggi</span> University Challenge
         <span className="mt-3 block font-sans text-base font-bold uppercase tracking-[0.3em] text-muted md:text-lg">Qualifying Round</span>
       </h1>
@@ -28,5 +32,7 @@ export default function Home() {
         ))}
       </div>
     </main>
+    <ShapeBand size={72} start={8} />
+    </>
   );
 }

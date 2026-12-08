@@ -40,7 +40,7 @@ export function QualificationReveal({ qualified, eliminated, qualifyCount }: { q
       <div className="bg-metal-gold relative -mx-8 -mb-8 grid h-[calc(100%+2rem)] place-items-center overflow-hidden text-center">
         <Particles tone="gold" count={40} />
         <div className="relative animate-rise">
-          <p className="font-headline text-5xl text-[#ffe99a] md:text-6xl">The top {qualifyCount} going through are…</p>
+          <p className="font-headline text-5xl text-[#f2d27a] md:text-6xl">The top {qualifyCount} going through are…</p>
           <p className="mt-6 text-7xl animate-pulse md:text-8xl">🥁</p>
         </div>
       </div>
@@ -60,7 +60,7 @@ export function QualificationReveal({ qualified, eliminated, qualifyCount }: { q
               className={cx(
                 "relative flex items-center gap-4 rounded-2xl px-5 py-3 animate-pop",
                 // Gold for 1st, silver for 2nd, bronze for 3rd, dark gold-edged cards for everyone else through.
-                r.rank === 1 ? "card-metal-gold" : r.rank === 2 ? "card-metal-silver" : r.rank === 3 ? "card-metal-bronze" : "border border-metal-gold/50 bg-black/40 text-[#ffe99a]",
+                r.rank === 1 ? "card-metal-gold" : r.rank === 2 ? "card-metal-silver" : r.rank === 3 ? "card-metal-bronze" : "border border-metal-gold/50 bg-ink/10 text-[#f2d27a]",
               )}
             >
               <span className="font-mono text-2xl">#{r.rank}</span>
@@ -74,7 +74,7 @@ export function QualificationReveal({ qualified, eliminated, qualifyCount }: { q
       </ol>
       {done && eliminated.length > 0 ? (
         <div className="relative mx-auto w-full max-w-6xl animate-rise">
-          <p className="mb-3 text-center font-headline text-2xl text-muted">Not this time</p>
+          <p className="mb-3 text-center font-headline text-2xl text-[#c9d3dd]">Not this time</p>
           <div className="flex flex-wrap justify-center gap-2">
             {eliminated.map((r) => (
               <span key={r.team_id} className="rounded-full border border-line bg-ink/80 px-3 py-1 text-muted">

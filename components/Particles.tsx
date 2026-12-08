@@ -5,7 +5,7 @@
  * Positions come from a fixed pseudo-random sequence so server and browser render the same markup.
  */
 export function Particles({ tone = "gold", count = 36 }: { tone?: "gold" | "bronze"; count?: number }) {
-  const color = tone === "gold" ? "255, 215, 0" : "205, 127, 50";
+  const color = tone === "gold" ? "224, 181, 68" : "192, 133, 82";
   let seed = tone === "gold" ? 7 : 13;
   const rnd = () => {
     seed = (seed * 16807) % 2147483647;

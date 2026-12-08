@@ -252,7 +252,7 @@ export function RoomControl({ code }: { code: string }) {
                     <button
                       type="button"
                       onClick={() => setTimeOverride(null)}
-                      className={cx("h-8 rounded-lg border px-3 text-sm", timeOverride === null ? "border-gold bg-gold/15 text-gold" : "border-line text-muted hover:text-white")}
+                      className={cx("h-8 rounded-lg border px-3 text-sm", timeOverride === null ? "border-gold bg-gold/15 text-gold" : "border-line text-muted hover:text-fg")}
                     >
                       As set ({status.next_question.time_limit_sec}s)
                     </button>
@@ -261,7 +261,7 @@ export function RoomControl({ code }: { code: string }) {
                         key={t}
                         type="button"
                         onClick={() => setTimeOverride(t)}
-                        className={cx("h-8 min-w-11 rounded-lg border px-2.5 text-sm tabular", timeOverride === t ? "border-gold bg-gold/15 text-gold" : "border-line text-muted hover:text-white")}
+                        className={cx("h-8 min-w-11 rounded-lg border px-2.5 text-sm tabular", timeOverride === t ? "border-gold bg-gold/15 text-gold" : "border-line text-muted hover:text-fg")}
                       >
                         {t}s
                       </button>
@@ -410,11 +410,11 @@ export function RoomControl({ code }: { code: string }) {
               ) : q.choices ? (
                 <div className="mt-4 grid gap-2 sm:grid-cols-2">
                   {q.choices.map((c) => (
-                    <div key={c.choice_id} style={choiceTileStyle(c.choice_id)} className={cx("flex items-center gap-3 rounded-xl border-2 p-3 text-white", !correct.has(c.choice_id) && "opacity-40")}>
+                    <div key={c.choice_id} style={choiceTileStyle(c.choice_id)} className={cx("flex items-center gap-3 rounded-xl border-2 p-3 text-fg", !correct.has(c.choice_id) && "opacity-40")}>
                       <ChoiceBadge id={c.choice_id} className="h-8 w-8 text-base" />
                       {c.media_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={c.media_url} alt="" className="h-10 w-14 rounded bg-black/20 object-cover" />
+                        <img src={c.media_url} alt="" className="h-10 w-14 rounded bg-fg/10 object-cover" />
                       ) : null}
                       <span className="flex-1 font-semibold">{c.text}</span>
                       {correct.has(c.choice_id) ? <span>✔</span> : null}
@@ -449,7 +449,7 @@ export function RoomControl({ code }: { code: string }) {
                 <p className="text-muted">Players join at</p>
                 <p className="break-all font-display text-xl font-semibold">{joinUrl}</p>
                 <p className="mt-2 text-sm text-muted">Open the stage on the projector — it shows this code and QR too.</p>
-                <p className="mt-1 text-sm text-muted">Scoring: <b className="text-white">{SCORING_SHORT[status?.settings.scoring_mode ?? "CLASSIC"]}</b></p>
+                <p className="mt-1 text-sm text-muted">Scoring: <b className="text-fg">{SCORING_SHORT[status?.settings.scoring_mode ?? "CLASSIC"]}</b></p>
               </div>
             </Card>
           )}
@@ -517,7 +517,7 @@ export function RoomControl({ code }: { code: string }) {
                     {snap.phase !== "ENDED" ? (
                       <button
                         type="button"
-                        className={cx("grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-panel-2 hover:text-white", teamMenu === t.team_id && "bg-panel-2 text-white")}
+                        className={cx("grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-panel-2 hover:text-fg", teamMenu === t.team_id && "bg-panel-2 text-fg")}
                         aria-label={`Options for ${t.name}`}
                         onClick={() => setTeamMenu((m) => (m === t.team_id ? null : t.team_id))}
                       >

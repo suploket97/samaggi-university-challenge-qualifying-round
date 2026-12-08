@@ -82,7 +82,7 @@ export function BankManager() {
                       onClick={() => setSelected(p.quiz_pack_id)}
                       className={cx(
                         "w-full rounded-xl px-3 py-2 text-left transition",
-                        p.quiz_pack_id === selected ? "bg-gold/15 ring-1 ring-gold/50" : "hover:bg-white/5",
+                        p.quiz_pack_id === selected ? "bg-gold/15 ring-1 ring-gold/50" : "hover:bg-fg/5",
                       )}
                     >
                       <span className="block truncate font-semibold">{p.title}</span>
@@ -260,7 +260,7 @@ function PackEditor({ pack, onChanged }: { pack: PackItem; onChanged: () => void
               >
                 <span
                   {...qSort.handleProps(idx)}
-                  className="grid h-10 w-6 shrink-0 select-none place-items-center rounded text-xl text-muted hover:bg-white/5 hover:text-white"
+                  className="grid h-10 w-6 shrink-0 select-none place-items-center rounded text-xl text-muted hover:bg-fg/5 hover:text-fg"
                 >
                   {GRIP}
                 </span>
@@ -278,18 +278,18 @@ function PackEditor({ pack, onChanged }: { pack: PackItem; onChanged: () => void
                 <div className="min-w-0 flex-1">
                   <p className="font-medium leading-snug">{q.question_text}</p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
-                    <span className="rounded bg-white/10 px-1.5 py-0.5">{TYPE_LABEL[q.type]}</span>
-                    <span className={cx("rounded px-1.5 py-0.5 tabular", q.time_limit_sec ? "bg-gold/15 text-gold" : "bg-white/5 text-muted")}>
+                    <span className="rounded bg-fg/10 px-1.5 py-0.5">{TYPE_LABEL[q.type]}</span>
+                    <span className={cx("rounded px-1.5 py-0.5 tabular", q.time_limit_sec ? "bg-gold/15 text-gold" : "bg-fg/5 text-muted")}>
                       ⏱ {q.time_limit_sec ?? pack.default_time_limit_sec}s
                     </span>
-                    {q.base_points && q.base_points !== 100 ? <span className="rounded bg-white/5 px-1.5 py-0.5 text-muted">{q.base_points} pts</span> : null}
+                    {q.base_points && q.base_points !== 100 ? <span className="rounded bg-fg/5 px-1.5 py-0.5 text-muted">{q.base_points} pts</span> : null}
                     {q.type === "ORDERING" ? (
                       <span className="text-good">Order: {(q.choices ?? []).map((c, j) => `${j + 1}. ${c.text || "🖼"}`).join("  ")}</span>
                     ) : q.type === "MATCHING" ? (
                       <span className="text-good">{(q.pairs ?? []).map((p) => `${p.left} → ${p.right}`).join(" · ")}</span>
                     ) : q.choices ? (
                       q.choices.map((c) => (
-                        <span key={c.choice_id} style={choiceTileStyle(c.choice_id, 0.3)} className={cx("inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-white", !q.correct_answers_array.includes(c.choice_id) && "opacity-40")}>
+                        <span key={c.choice_id} style={choiceTileStyle(c.choice_id, 0.3)} className={cx("inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-fg", !q.correct_answers_array.includes(c.choice_id) && "opacity-40")}>
                           <b>{c.choice_id}</b> {c.text || (c.media_url ? "🖼" : "")}
                         </span>
                       ))
@@ -534,10 +534,10 @@ function PackExport({ pack, questions }: { pack: PackItem; questions: BankQuesti
       >
         ⬇ Excel
       </Button>
-      <a href={printHref(true)} target="_blank" rel="noreferrer" className={cx("rounded-lg px-3 py-1.5 text-muted hover:text-white", !ready && "pointer-events-none opacity-40")}>
+      <a href={printHref(true)} target="_blank" rel="noreferrer" className={cx("rounded-lg px-3 py-1.5 text-muted hover:text-fg", !ready && "pointer-events-none opacity-40")}>
         🖨 Question sheet with answers
       </a>
-      <a href={printHref(false)} target="_blank" rel="noreferrer" className={cx("rounded-lg px-3 py-1.5 text-muted hover:text-white", !ready && "pointer-events-none opacity-40")}>
+      <a href={printHref(false)} target="_blank" rel="noreferrer" className={cx("rounded-lg px-3 py-1.5 text-muted hover:text-fg", !ready && "pointer-events-none opacity-40")}>
         🖨 Questions only
       </a>
       <span className="w-full text-xs text-muted">
