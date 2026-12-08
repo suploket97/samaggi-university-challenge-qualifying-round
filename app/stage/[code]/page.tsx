@@ -44,7 +44,7 @@ export default function StagePage() {
   const joinUrl = `${origin}/play?code=${code}`;
 
   return (
-    <div className="no-select flex h-dvh flex-col overflow-hidden">
+    <div className="stage-root no-select flex h-dvh flex-col overflow-hidden">
       {view.screen === "LOBBY" ? <ShapeBand size={72} /> : null}
       <header className="flex items-center justify-between border-b-2 border-sand bg-panel px-8 py-4">
         <Logo className="text-2xl" />
@@ -122,7 +122,7 @@ function StageScreen({
             </p>
             <div className="mt-6 flex min-h-0 flex-1 flex-wrap content-start gap-3 overflow-hidden">
               {(status?.team_names ?? []).map((n) => (
-                <span key={n} className="rounded-full bg-panel-2 px-4 py-2 font-headline text-xl font-semibold animate-pop">
+                <span key={n} className={cx("rounded-full bg-panel-2 font-headline font-semibold animate-pop", (status?.team_names.length ?? 0) > 18 ? "px-3 py-1.5 text-base" : "px-4 py-2 text-xl")}>
                   {n}
                 </span>
               ))}
@@ -372,7 +372,7 @@ function StageScreen({
 
     case "LEADERBOARD":
       return (
-        <div className="mx-auto flex h-full max-w-5xl flex-col">
+        <div className="stage-board mx-auto flex h-full max-w-5xl flex-col">
           <h1 className="mb-6 text-center font-headline text-5xl font-black">
             Leaderboard <span className="text-2xl font-semibold text-muted">after {view.after_question} of {view.total}</span>
           </h1>

@@ -35,7 +35,7 @@ export function TieBreakReveal({ tb }: { tb: TieBreakPayload }) {
       <p className="mt-2 text-center text-2xl text-muted">Top {tb.qualify_count} qualify. Same score, so it goes to the tie-break.</p>
 
       <div className="mt-10 overflow-hidden rounded-3xl border border-line bg-panel">
-        <div className="grid grid-cols-[1fr_14rem_16rem_12rem] items-center gap-4 border-b border-line px-8 py-4 text-lg font-semibold uppercase tracking-wider text-muted">
+        <div className="grid grid-cols-[minmax(0,1fr)_14rem_16rem_12rem] items-center gap-4 border-b border-line px-8 py-4 text-lg font-semibold uppercase tracking-wider text-muted">
           <span>Team</span>
           <span className="text-center">① Correct answers</span>
           <span className={cx("text-center", !usesTime && "opacity-40")}>② Time on correct</span>
@@ -48,7 +48,7 @@ export function TieBreakReveal({ tb }: { tb: TieBreakPayload }) {
                 <span className="absolute -top-4 left-8 rounded-full bg-gold px-3 py-0.5 text-sm font-bold uppercase tracking-wider text-ink">Cut</span>
               </div>
             ) : null}
-            <div className="grid grid-cols-[1fr_14rem_16rem_12rem] items-center gap-4 px-8 py-5">
+            <div className="grid grid-cols-[minmax(0,1fr)_14rem_16rem_12rem] items-center gap-4 px-8 py-5">
               <span className="truncate font-headline text-4xl">{r.name}</span>
               <span className="text-center font-mono text-5xl font-bold tabular animate-pop" style={delay(1 + i * 0.15)}>
                 {r.correct_count}
