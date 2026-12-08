@@ -16,7 +16,8 @@ export default function Home() {
         <div className="flex items-center gap-4 md:gap-6">
           <Crest size={88} className="shrink-0" />
           <h1 className="font-headline text-3xl sm:text-4xl lg:text-6xl">
-            <span className="text-gold">Samaggi</span> University Challenge
+            <span className="block text-gold">Samaggi</span>
+            <span className="block">University Challenge</span>
             <span className="mt-2 block font-sans text-sm font-bold uppercase tracking-[0.3em] text-muted md:text-lg">Qualifying Round</span>
           </h1>
         </div>
