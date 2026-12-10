@@ -26,7 +26,7 @@ export function useFormLang(): [Lang, (l: Lang) => void] {
 }
 
 export function Toolbar({ lang, setLang, children }: { lang: Lang; setLang: (l: Lang) => void; children?: React.ReactNode }) {
-  const on = { background: "#0b2d4a", color: "#fff", borderColor: "#0b2d4a" };
+  const on = { background: "#111", color: "#fff", borderColor: "#111" };
   return (
     <div className="toolbar no-print">
       <button className="primary" onClick={() => window.print()}>🖨 {lang === "th" ? "พิมพ์ / บันทึกเป็น PDF" : "Print / Save as PDF"}</button>
