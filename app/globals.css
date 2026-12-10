@@ -96,7 +96,7 @@ body {
 
 /* ---- Win-moment treatments (qualification + final results only) ---- */
 .bg-metal-gold { background: radial-gradient(ellipse at 50% 35%, #1d4a73 0%, #0b2d4a 60%, #071f34 100%); color: #fbfaf7; }
-.bg-metal-bronze { background: radial-gradient(ellipse at 50% 35%, #4a3a2c 0%, #2a2620 60%, #1a1712 100%); color: #fbfaf7; }
+.bg-metal-bronze { background: radial-gradient(ellipse at 50% 35%, #1d4a73 0%, #0b2d4a 60%, #071f34 100%); color: #fbfaf7; }
 .text-metal-gold { color: #e0b544; text-shadow: 0 0 18px rgb(224 181 68 / 0.35); }
 .text-metal-bronze { color: #d9a273; text-shadow: 0 0 18px rgb(217 162 115 / 0.35); }
 .card-metal-gold {
@@ -154,7 +154,7 @@ body {
 .paper .small { font-size: 11px; }
 .paper .q-text { font-family: var(--font-display); white-space: pre-line; overflow-wrap: anywhere; }
 .paper table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-.paper th, .paper td { border-bottom: 1px solid #d4d4d8; padding: 5px 6px; text-align: left; vertical-align: top; }
+.paper th, .paper td { border-bottom: 1px solid #d9d4c7; padding: 5px 6px; text-align: left; vertical-align: top; }
 .paper th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #555; border-bottom: 1.5px solid #111; }
 .paper td.num, .paper th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .paper tr.cut td { border-bottom: 2.5px solid #111; }
@@ -163,21 +163,21 @@ body {
 .paper .code { font-family: var(--font-mono); letter-spacing: .08em; }
 .paper .sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
 .paper .sign div { border-top: 1px solid #111; padding-top: 4px; font-size: 11px; color: #444; }
-.paper .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; padding: 10px 12px; border: 1px solid #d4d4d8; border-radius: 10px; background: #f4f4f5; }
-.paper .toolbar button, .paper .toolbar a { font: inherit; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid #a1a1aa; background: #fff; color: #111; cursor: pointer; text-decoration: none; }
+.paper .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; padding: 10px 12px; border: 1px solid #d9d4c7; border-radius: 10px; background: #f1eee6; }
+.paper .toolbar button, .paper .toolbar a { font: inherit; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid #b9b3a5; background: #fff; color: #111; cursor: pointer; text-decoration: none; }
 .paper .toolbar button.primary { background: #0b2d4a; color: #fff; border-color: #0b2d4a; }
-.paper .qblock { break-inside: avoid; border-bottom: 1px solid #e4e4e7; padding: 10px 0; }
-.paper .qblock img { max-height: 140px; max-width: 260px; margin-top: 6px; border: 1px solid #e4e4e7; }
+.paper .qblock { break-inside: avoid; border-bottom: 1px solid #e9e5da; padding: 10px 0; }
+.paper .qblock img { max-height: 140px; max-width: 260px; margin-top: 6px; border: 1px solid #e9e5da; }
 .paper .ans { margin-top: 4px; color: #1f7a4d; }
 .paper .blank { display: inline-block; min-width: 220px; border-bottom: 1px solid #999; height: 1.2em; }
 /* ---------- Official record forms (F1 / F4), same layout as the printed forms ---------- */
 .form-doc { max-width: 1040px; font-size: 11.5px; line-height: 1.35; }
-.form-page { display: flex; flex-direction: column; gap: 10px; padding: 18px 0 28px; border-bottom: 1px dashed #d4d4d8; }
+.form-page { display: flex; flex-direction: column; gap: 10px; padding: 18px 0 28px; border-bottom: 1px dashed #d9d4c7; }
 .fhead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.2px solid #0b2d4a; padding-bottom: 6px; }
 .fbrand { font-family: var(--font-headline); font-size: 13px; letter-spacing: .06em; color: #0b2d4a; text-transform: uppercase; }
 .fbrand b { color: #0b2d4a; font-weight: 700; }
 .form-doc h1.ftitle { font-family: var(--font-sans); font-size: 19px; font-weight: 700; letter-spacing: 0; line-height: 1.25; }
-.ftitle small { display: block; font-size: 14px; font-weight: 600; color: #5b5b66; }
+.ftitle small { display: block; font-size: 14px; font-weight: 600; color: #5b6b7a; }
 .fcode { font-weight: 700; background: #0b2d4a; color: #fff; border-radius: 6px; padding: 3px 9px; }
 .fgrid { display: grid; gap: 7px; }
 .fgrid.g2 { grid-template-columns: repeat(2, 1fr); } .fgrid.g3 { grid-template-columns: repeat(3, 1fr); } .fgrid.g4 { grid-template-columns: repeat(4, 1fr); }
@@ -187,7 +187,7 @@ body {
 .fval { font-size: 12.5px; font-weight: 600; }
 .fbox { border: 1px solid #b9b3a5; border-radius: 4px; padding: 8px; }
 .fst { font-weight: 700; font-size: 12px; margin: 0 0 6px; }
-.fst small { font-weight: 600; color: #5b5b66; }
+.fst small { font-weight: 600; color: #5b6b7a; }
 .fline { margin: 0 0 5px; }
 .fck { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; white-space: nowrap; }
 .fck i { display: inline-grid; place-items: center; width: 12px; height: 12px; border: 1px solid #111; border-radius: 1px; font-style: normal; font-size: 10px; font-weight: 700; }
@@ -195,12 +195,12 @@ body {
 .fnote { font-size: 10px; color: #5a4210; background: #f6eedc; border: 1px solid #e9d7ad; border-radius: 3px; padding: 6px 8px; margin: 0; }
 .form-doc table.ftable { table-layout: fixed; margin: 0; }
 .form-doc .ftable th { font-size: 9px; font-weight: 700; text-transform: none; letter-spacing: 0; color: #111; background: #efece4; border: 1px solid #c9c3b4; padding: 3px 4px; vertical-align: bottom; line-height: 1.2; }
-.form-doc .ftable th small { display: block; font-weight: 500; color: #5b5b66; }
+.form-doc .ftable th small { display: block; font-weight: 500; color: #5b6b7a; }
 .form-doc .ftable td { border: 1px solid #c9c3b4; height: 24px; padding: 2px 4px; font-size: 11px; vertical-align: middle; overflow-wrap: anywhere; }
 .form-doc .ftable td.c { text-align: center; font-variant-numeric: tabular-nums; }
 .form-doc .ftable tr.cut td { border-bottom: 2.5px solid #111; }
 .form-doc .tiny { font-size: 9.5px; line-height: 1.3; }
-.ffoot { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; font-size: 9px; color: #8a8a94; border-top: 1px solid #e2e2e8; padding-top: 4px; }
+.ffoot { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; font-size: 9px; color: #8792a0; border-top: 1px solid #e9e5da; padding-top: 4px; }
 @page landscape { size: A4 landscape; margin: 11mm 12mm; }
 @media print {
   @page { size: A4; margin: 14mm 12mm; }
