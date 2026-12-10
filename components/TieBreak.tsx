@@ -30,9 +30,9 @@ export function TieBreakReveal({ tb }: { tb: TieBreakPayload }) {
 
   return (
     <div className="mx-auto flex h-full w-full max-w-6xl flex-col justify-center">
-      <p className="text-center text-xl font-semibold uppercase tracking-[0.35em] text-gold">Tie-break at the cut</p>
+      <p className="text-center text-xl font-bold uppercase tracking-[0.3em] text-[#b8892d]">Tie-break at the cut</p>
       <h1 className={cx("mt-3 text-center font-headline", dense ? "text-5xl" : "text-6xl")}>
-        {tb.rows.length} teams level on <span className="font-mono text-gold">{tb.score}</span> points
+        {tb.rows.length} teams level on <span className="font-mono">{tb.score}</span> points
       </h1>
       <p className="mt-2 text-center text-2xl text-muted">Top {tb.qualify_count} qualify. Same score, so it goes to the tie-break.</p>
 
@@ -63,9 +63,9 @@ export function TieBreakReveal({ tb }: { tb: TieBreakPayload }) {
               </span>
               <span className="flex justify-end animate-pop" style={delay(verdictDelay + 0.3 + i * 0.12)}>
                 {r.qualified ? (
-                  <span className="rounded-full bg-good/20 px-4 py-1.5 text-2xl font-bold text-good">✓ Through</span>
+                  <span className="rounded-full bg-gold px-4 py-1.5 text-2xl font-bold text-ink">✓ Through</span>
                 ) : (
-                  <span className="rounded-full bg-bad/15 px-4 py-1.5 text-2xl font-bold text-bad">✗ Out</span>
+                  <span className="rounded-full border-2 border-line px-4 py-1 text-2xl font-bold text-muted">Out</span>
                 )}
               </span>
             </div>
@@ -73,7 +73,7 @@ export function TieBreakReveal({ tb }: { tb: TieBreakPayload }) {
         ))}
       </div>
 
-      <p className={cx("text-center font-headline text-4xl text-gold animate-rise", dense ? "mt-5" : "mt-8")} style={delay(verdictDelay)}>
+      <p className={cx("mx-auto rounded-full bg-[#f6eedc] px-8 py-2 text-center font-headline text-3xl text-[#6b4e12] animate-rise", dense ? "mt-5" : "mt-8")} style={delay(verdictDelay)}>
         {headline}
       </p>
     </div>

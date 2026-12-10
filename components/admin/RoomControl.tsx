@@ -134,10 +134,12 @@ export function RoomControl({ code }: { code: string }) {
 
   return (
     <AdminShell
+      fill
       title={
         <span className="flex items-center gap-3">
-          Room <span className="tracking-widest text-gold">{code}</span> <PhaseBadge phase={snap.phase} />
-          <ConnectionDot connected={room.connected} />
+          <span className="font-sans text-sm font-bold tracking-[0.2em] text-muted">Room</span>
+          <span className="text-4xl tracking-[0.14em] text-gold">{code}</span> <PhaseBadge phase={snap.phase} />
+          <span className="rounded-full bg-good/10 px-2.5 py-1"><ConnectionDot connected={room.connected} /></span>
         </span>
       }
       actions={
@@ -156,8 +158,8 @@ export function RoomControl({ code }: { code: string }) {
         </>
       }
     >
-      <div className="grid gap-6 lg:grid-cols-[1fr_400px]">
-        <div className="space-y-6">
+      <div className="grid gap-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[1fr_400px]">
+        <div className="space-y-6 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
           {/* ---------------- Controls ---------------- */}
           <Card className="p-5">
             <div className="flex flex-wrap items-center gap-6">
@@ -481,14 +483,14 @@ export function RoomControl({ code }: { code: string }) {
         </div>
 
         {/* ---------------- Teams ---------------- */}
-        <Card className="p-5">
+        <Card className="p-5 lg:flex lg:min-h-0 lg:flex-col">
           <h2 className="font-headline text-xl font-bold">Teams ({teamCount})</h2>
           {!status ? (
             <Spinner className="mt-4" />
           ) : status.teams.length === 0 ? (
             <p className="mt-4 text-muted">Waiting for teams to join…</p>
           ) : (
-            <ul className="mt-3 max-h-[70vh] divide-y divide-line overflow-y-auto pr-1">
+            <ul className="mt-3 max-h-[70vh] divide-y divide-line overflow-y-auto pr-1 lg:max-h-none lg:min-h-0 lg:flex-1">
               {status.teams.map((t) => {
                 const qFlags = t.flags.filter((f) => f.question_index === snap.current_question_index);
                 return (

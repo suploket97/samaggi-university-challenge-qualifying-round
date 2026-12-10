@@ -6,9 +6,10 @@ import type { ChoiceId, PublicQuestion } from "@/lib/game/types";
 import { playerView, type PlayerView } from "@/lib/game/projections";
 import { apiTimed, ApiError, clearSession, loadSession, teamHeaders, type TeamSession } from "@/lib/client/api";
 import { useAntiCheat, useAutoTick, useNow, useRoom } from "@/lib/client/hooks";
-import { Button, ConnectionDot, LoadingDots, Logo, Spinner, cx, inputClass } from "@/components/ui";
+import { Button, ConnectionDot, LoadingDots, Spinner, cx, inputClass } from "@/components/ui";
 import { ChoiceBadge, QuestionMedia, SafeImage, TimerBar, ZoomOverlay, choiceTileStyle, phoneQuestionSize } from "@/components/game";
 import { Particles } from "@/components/Particles";
+import { Crest, ShapeBand } from "@/components/brand";
 import { Odometer } from "@/components/Odometer";
 import { formatTieTime } from "@/components/TieBreak";
 import { GRIP, arrayMove, useSortable } from "@/lib/client/useSortable";
@@ -152,15 +153,15 @@ function PlayerController({ code, session }: { code: string; session: TeamSessio
 
   return (
     <div className="no-select flex min-h-dvh flex-col">
-      <header className="flex items-center justify-between gap-3 border-b border-line/60 px-4 py-3">
+      <header className="flex items-center justify-between gap-3 bg-gold px-4 py-3 text-ink">
         <div className="min-w-0">
           <p className="truncate font-display text-lg font-bold">{session.name}</p>
-          <p className="text-xs text-muted">
+          <p className="text-xs text-ink/70">
             Room {code}
             {row ? ` · ${row.score} pts${headerRank ? ` · ${headerRank}` : ""}` : ""}
           </p>
         </div>
-        <ConnectionDot connected={room.connected} />
+        <span className="[&>span]:!text-ink/85"><ConnectionDot connected={room.connected} /></span>
       </header>
 
       <main className="flex flex-1 flex-col px-4 py-5">
@@ -189,6 +190,17 @@ function PlayerController({ code, session }: { code: string; session: TeamSessio
   );
 }
 
+/** Line icons for the phone screens (instead of emoji, so every phone shows the same picture). */
+const PhoneIcon = {
+  lock: <svg viewBox="0 0 24 24" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>,
+  clock: <svg viewBox="0 0 24 24" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l3 2M9 2h6" /></svg>,
+  ban: <svg viewBox="0 0 24 24" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M5.6 5.6l12.8 12.8" /></svg>,
+  check: <svg viewBox="0 0 24 24" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>,
+  cross: <svg viewBox="0 0 24 24" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>,
+  half: <span className="font-headline text-[0.8em] leading-none" style={{ textTransform: "none" }}>½</span>,
+  dash: <svg viewBox="0 0 24 24" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>,
+};
+
 function Centered({ children }: { children: React.ReactNode }) {
   return <div className="flex flex-1 flex-col items-center justify-center text-center">{children}</div>;
 }
@@ -206,12 +218,15 @@ function Screen({
   switch (view.screen) {
     case "LOBBY":
       return (
-        <Centered>
-          <Logo className="text-xl" />
-          <p className="mt-10 font-headline text-3xl font-bold">You&apos;re in!</p>
-          <p className="mt-3 text-muted">Watch the big screen. The first question will appear here.</p>
-          <LoadingDots className="mt-10 text-gold" />
-        </Centered>
+        <>
+          <Centered>
+            <Crest size={104} />
+            <p className="mt-6 font-headline text-3xl font-bold">You&apos;re in!</p>
+            <p className="mt-3 text-muted">Watch the big screen. The first question will appear here.</p>
+            <LoadingDots className="mt-8 text-gold" />
+          </Centered>
+          <ShapeBand size={56} start={3} className="-mx-4 -mb-5 mt-4" />
+        </>
       );
 
     case "ANSWER":
@@ -240,7 +255,7 @@ function Screen({
         <Centered>
           {view.reason === "FROZEN" ? (
             <>
-              <div className="text-6xl">🚫</div>
+              <div className="grid h-24 w-24 place-items-center rounded-full bg-bad/10 text-5xl text-bad">{PhoneIcon.ban}</div>
               <p className="mt-6 font-headline text-3xl font-bold text-bad">Answer voided</p>
               <p className="mt-3 max-w-xs text-muted">You left the quiz screen for too long during this question. Stay on this page for the next one!</p>
             </>
@@ -249,7 +264,7 @@ function Screen({
               <div className="relative grid h-28 w-28 place-items-center">
                 <span className="absolute inset-0 animate-ping rounded-full bg-gold/20" />
                 <span className="relative grid h-24 w-24 place-items-center rounded-full bg-gold text-5xl text-ink">
-                  {view.reason === "SUBMITTED" ? "🔒" : "⏱"}
+                  {view.reason === "SUBMITTED" ? PhoneIcon.lock : PhoneIcon.clock}
                 </span>
               </div>
               <p className="mt-8 font-headline text-3xl font-bold">{view.reason === "SUBMITTED" ? "Answer locked in" : "Time's up!"}</p>
@@ -264,11 +279,11 @@ function Screen({
 
     case "RESULT": {
       const map = {
-        CORRECT: { icon: "✔️", title: "CORRECT", cls: "bg-good text-ink" },
-        PARTIAL: { icon: "➗", title: "PARTLY RIGHT", cls: "bg-partial text-ink" },
-        INCORRECT: { icon: "❌", title: "INCORRECT", cls: "bg-gold text-ink" },
-        NO_ANSWER: { icon: "💤", title: "NO ANSWER", cls: "bg-panel-2 text-fg" },
-        VOIDED: { icon: "🚫", title: "VOIDED", cls: "bg-panel-2 text-bad" },
+        CORRECT: { icon: PhoneIcon.check, title: "CORRECT", cls: "bg-good text-ink" },
+        PARTIAL: { icon: PhoneIcon.half, title: "PARTLY RIGHT", cls: "bg-partial text-ink" },
+        INCORRECT: { icon: PhoneIcon.cross, title: "INCORRECT", cls: "bg-gold text-ink" },
+        NO_ANSWER: { icon: PhoneIcon.dash, title: "NO ANSWER", cls: "bg-panel-2 text-fg" },
+        VOIDED: { icon: PhoneIcon.ban, title: "VOIDED", cls: "bg-panel-2 text-bad" },
       }[view.outcome];
       const parts =
         view.sub_correct && snapshot.current_question?.sub_questions
@@ -285,6 +300,7 @@ function Screen({
 
     case "STANDING":
       return (
+        <>
         <Centered>
           <p className="text-sm uppercase tracking-[0.3em] text-muted">Your position</p>
           <p className="mt-4 font-mono text-8xl font-black text-gold tabular animate-pop">{view.rank ? `#${view.rank}${view.shared ? "=" : ""}` : "–"}</p>
@@ -300,12 +316,14 @@ function Screen({
             <span className="ml-2 text-xl text-muted">pts</span>
           </p>
         </Centered>
+        <ShapeBand size={56} start={9} className="-mx-4 -mb-5 mt-4" />
+        </>
       );
 
     case "TIE_BREAK":
       return (
         <Centered>
-          <p className="text-sm uppercase tracking-[0.3em] text-gold">Tie-break at the cut</p>
+          <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#b8892d]">Tie-break at the cut</p>
           <p className="mt-4 font-headline text-5xl animate-pop">{view.in_tie ? "You're in it!" : "Look at the big screen"}</p>
           <p className="mt-4 max-w-xs text-fg/80">
             {view.in_tie
@@ -319,16 +337,20 @@ function Screen({
       return view.passed ? (
         <div className="bg-metal-gold relative -mx-4 -my-5 flex flex-1 flex-col items-center justify-center overflow-hidden px-6 text-center">
           <Particles tone="gold" count={30} />
-          <div className="relative text-7xl animate-pop">🏆</div>
-          <p className="text-metal-gold relative mt-6 font-headline text-6xl animate-rise">Qualified</p>
-          <p className="relative mt-3 text-lg font-semibold text-[#f2d27a]">
-            You finished <span className="font-mono">#{view.rank}</span>. You&apos;re through!
-          </p>
+          <div className="relative flex flex-1 flex-col items-center justify-center">
+            <div className="relative animate-pop"><Crest size={120} className="rounded-full bg-ink p-2" /></div>
+            <p className="text-metal-gold relative mt-6 font-headline text-6xl animate-rise">Qualified</p>
+            <p className="relative mt-3 text-lg font-semibold text-[#f2d27a]">
+              You finished <span className="font-mono">#{view.rank}</span>. You&apos;re through!
+            </p>
+          </div>
+          <ShapeBand size={56} on="navy" start={6} className="relative -mx-6 self-stretch" />
         </div>
       ) : (
-        <div className="-mx-4 -my-5 flex flex-1 flex-col items-center justify-center border-t-4 border-bad bg-ink px-6 text-center text-fg">
-          <div className="text-7xl grayscale">🍺</div>
-          <p className="mt-6 font-headline text-6xl text-bad animate-rise">Eliminated</p>
+        <div className="-mx-4 -my-5 flex flex-1 flex-col items-center overflow-hidden px-6 text-center text-fg">
+          <div className="flex flex-1 flex-col items-center justify-center">
+          <Crest size={104} />
+          <p className="mt-6 font-headline text-5xl animate-rise">Thanks for playing</p>
           <p className="mt-3 text-lg text-fg/80">You finished {view.rank ? `#${view.rank}` : "outside the top"}. Good game!</p>
           {view.tie_reason ? (
             <p className="mt-4 max-w-xs rounded-xl bg-fg/10 px-4 py-3 text-sm text-fg/85">
@@ -337,6 +359,8 @@ function Screen({
                 : `Same score and correct answers as the last team through, but ${formatTieTime(view.tie_reason.behind_ms)} slower in total.`}
             </p>
           ) : null}
+          </div>
+          <ShapeBand size={56} start={11} className="-mx-6 self-stretch" />
         </div>
       );
 
@@ -353,7 +377,7 @@ function Screen({
 function ResultPanel({
   icon, title, cls, outcome, points, rank, teamCount, parts, detail,
 }: {
-  icon: string; title: string; cls: string; outcome: string; points: number; rank: number | null; teamCount: number;
+  icon: React.ReactNode; title: string; cls: string; outcome: string; points: number; rank: number | null; teamCount: number;
   /** Ordering / matching: "3 of 4 in the right place". */
   detail?: string | null;
   /** SUB_QUESTIONS_TEXT: each part, right or wrong. */
@@ -368,7 +392,7 @@ function ResultPanel({
   }, [outcome]);
   return (
     <div className={cx("-mx-4 -my-5 flex flex-1 flex-col items-center justify-center px-6 text-center", cls)}>
-      <div className={cx("text-8xl", outcome === "INCORRECT" ? "animate-shake" : "animate-pop")}>{icon}</div>
+      <div className={cx("grid h-28 w-28 place-items-center rounded-full bg-fg/10 text-6xl", outcome === "INCORRECT" ? "animate-shake" : "animate-pop")}>{icon}</div>
       <p className="mt-6 font-headline text-5xl font-black tracking-tight">{title}</p>
       <p className="mt-4 font-mono text-3xl font-bold tabular">+{points}</p>
       {detail ? <p className="mt-2 text-lg font-semibold opacity-90">{detail}</p> : null}
