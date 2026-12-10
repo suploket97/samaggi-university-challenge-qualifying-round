@@ -20,6 +20,7 @@
   --color-muted: #5b6b7a;     /* secondary text */
   --color-fg: #0b2d4a;        /* main text (was white on the dark theme) */
   --color-sand: #e9e5da;      /* poster shapes */
+  --color-slate-ink: #3d4f60; /* body text on the big screen */
 
   /* Accents are semantic, never decorative. */
   --color-gold: #0b2d4a;      /* navy: primary actions, your team (name kept from the amber theme) */
@@ -67,8 +68,8 @@
    The smaller of width and height decides, so a 4:3 projector and a 16:9 TV both fit,
    and a 1080p or 4K screen is filled instead of showing small text in a sea of space. */
 html:has(.stage-root) { font-size: clamp(14px, min(1.15vw, 2.05vh), 40px); }
-/* The leaderboard shows 10 rows: a little smaller so all 10 fit on a 720p / 768p projector. */
-html:has(.stage-board) { font-size: clamp(11px, min(1.15vw, 1.55vh), 40px); }
+/* The leaderboard shows 10 rows in two columns of five: a little smaller so they fit a 720p / 768p projector. */
+html:has(.stage-board) { font-size: clamp(11px, min(1.15vw, 1.9vh), 40px); }
 
 html, body {
   background: var(--color-ink);

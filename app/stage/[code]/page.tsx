@@ -11,7 +11,7 @@ import { TieBreakReveal } from "@/components/TieBreak";
 import { QrCode } from "@/components/QrCode";
 import { Particles } from "@/components/Particles";
 import type { MediaControl, ScoreRow } from "@/lib/game/types";
-import { ShapeBand } from "@/components/brand";
+import { Crest, ShapeBand } from "@/components/brand";
 
 interface PublicStatus {
   phase: string;
@@ -44,24 +44,32 @@ export default function StagePage() {
   const joinUrl = `${origin}/play?code=${code}`;
 
   return (
-    <div className="stage-root no-select flex h-dvh flex-col overflow-hidden">
-      {view.screen === "LOBBY" ? <ShapeBand size={72} /> : null}
-      <header className="flex items-center justify-between border-b-2 border-sand bg-panel px-8 py-4">
-        <Logo className="text-2xl" />
-        <div className="flex items-center gap-6 text-muted">
-          {snapshot.current_question && view.screen !== "LOBBY" ? (
-            <span className="font-headline text-xl font-semibold">
-              Question {snapshot.current_question.index + 1} / {snapshot.total_questions}
-            </span>
-          ) : null}
-          {view.screen !== "LOBBY" ? (
-            <span className="rounded-lg border border-line px-3 py-1 font-mono font-bold tracking-widest text-fg">{code}</span>
-          ) : null}
-          <ConnectionDot connected={room.connected} />
-          <FullscreenButton />
-        </div>
-      </header>
-      <main className="min-h-0 flex-1 px-8 pb-8 pt-6">
+    <div className="stage-root no-select relative flex h-dvh flex-col overflow-hidden">
+      {view.screen === "LOBBY" || view.screen === "QUALIFICATION" ? (
+        <>
+          {view.screen === "LOBBY" ? <ShapeBand size={72} /> : null}
+          {/* The lobby has no header bar (as in the design): the connection and fullscreen controls sit in the corner. */}
+          <div className="absolute bottom-3 right-6 z-10 flex items-center gap-4 text-muted">
+            <ConnectionDot connected={room.connected} />
+            <FullscreenButton />
+          </div>
+        </>
+      ) : (
+        <header className="flex items-center justify-between border-b-2 border-sand bg-panel px-8 py-4">
+          <Logo className="text-2xl" />
+          <div className="flex items-center gap-4 text-muted">
+            {snapshot.current_question ? (
+              <span className="text-[0.9rem] font-bold uppercase tracking-[0.18em] text-slate-ink">
+                Question {snapshot.current_question.index + 1} / {snapshot.total_questions}
+              </span>
+            ) : null}
+            <span className="rounded-lg bg-sand px-3 py-1 font-mono font-bold tracking-[0.18em] text-fg">{code}</span>
+            <span className="rounded-full bg-good/10 px-2.5 py-1"><ConnectionDot connected={room.connected} /></span>
+            <FullscreenButton />
+          </div>
+        </header>
+      )}
+      <main className={cx("min-h-0 flex-1", view.screen === "QUALIFICATION" ? "p-0" : view.screen === "LOBBY" ? "px-8 pb-0 pt-0" : "px-8 pb-8 pt-6")}>
         <StageScreen view={view} status={status} joinUrl={joinUrl} code={code} standings={snapshot.leaderboard} media={snapshot.media ?? null} />
       </main>
     </div>
@@ -103,33 +111,51 @@ function StageScreen({
   media: MediaControl | null;
 }) {
   switch (view.screen) {
-    case "LOBBY":
+    case "LOBBY": {
+      const names = status?.team_names ?? [];
+      const link = joinUrl.replace(/^https?:\/\//, "").replace(/\?code=.*/, "");
       return (
-        <div className="grid h-full grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div className="flex flex-col justify-center">
-            <p className="font-headline text-3xl text-muted">Join on your phone at</p>
-            <p className="mt-2 break-all font-display text-3xl font-semibold text-fg">{joinUrl.replace(/^https?:\/\//, "").replace(/\?code=.*/, "")}</p>
-            <p className="mt-8 font-headline text-2xl text-muted">Room code</p>
-            <p className="font-headline text-[9rem] font-black leading-none tracking-[0.12em] text-gold">{code}</p>
-            <div className="mt-8 flex items-center gap-6">
-              <QrCode value={joinUrl} className="h-48 w-48 overflow-hidden rounded-2xl bg-white p-2" />
-              <p className="max-w-xs text-xl text-muted">…or scan to join straight away</p>
+        <div className="grid h-full grid-cols-1 items-center gap-12 py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:px-8">
+          <div className="flex min-h-0 flex-col justify-center gap-6">
+            <div className="flex items-center gap-6">
+              <Crest size={150} />
+              <div>
+                <p className="text-[0.95rem] font-bold uppercase tracking-[0.18em] text-muted">Qualifying round</p>
+                <h1 className="mt-1 font-headline text-6xl leading-[1.02]">University<br />Challenge</h1>
+              </div>
+            </div>
+            <p className="font-headline text-3xl font-bold" style={{ textTransform: "none" }}>Join on one device per team</p>
+            <ol className="flex flex-col gap-4 text-2xl text-slate-ink">
+              {[<>Scan the QR code, or go to <b className="whitespace-nowrap font-semibold text-fg">{link}</b></>, <>Enter the room code</>, <>Join under your registered team name</>].map((t, i) => (
+                <li key={i} className="flex items-center gap-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold font-headline text-xl text-ink">{i + 1}</span>
+                  <span className="min-w-0">{t}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="flex min-h-0 flex-col gap-3">
+              <p className="text-[0.95rem] font-bold uppercase tracking-[0.18em] text-muted">
+                <span className="tabular text-fg">{status?.team_count ?? 0}</span> teams joined
+              </p>
+              <div className="flex max-h-[24vh] flex-wrap content-start gap-2.5 overflow-hidden">
+                {names.map((n) => (
+                  <span key={n} className={cx("rounded-full border-2 border-gold bg-panel font-semibold animate-pop", names.length > 18 ? "px-3 py-1 text-base" : "px-4 py-1.5 text-lg")}>
+                    {n}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
-          <div className="flex min-h-0 flex-col rounded-3xl border border-line bg-panel/60 p-8">
-            <p className="font-headline text-3xl font-bold">
-              <span className="text-gold tabular">{status?.team_count ?? 0}</span> teams in
-            </p>
-            <div className="mt-6 flex min-h-0 flex-1 flex-wrap content-start gap-3 overflow-hidden">
-              {(status?.team_names ?? []).map((n) => (
-                <span key={n} className={cx("rounded-full bg-panel-2 font-headline font-semibold animate-pop", (status?.team_names.length ?? 0) > 18 ? "px-3 py-1.5 text-base" : "px-4 py-2 text-xl")}>
-                  {n}
-                </span>
-              ))}
+          <div className="flex min-h-0 flex-col items-center justify-center gap-6 rounded-[2rem] bg-gold px-10 py-10 text-ink">
+            <QrCode value={joinUrl} className="aspect-square h-auto w-[min(26rem,52vh)] overflow-hidden rounded-3xl bg-white p-4" />
+            <div className="text-center">
+              <p className="text-[1rem] font-bold uppercase tracking-[0.2em] text-ink/75">Room code</p>
+              <p className="font-headline text-[7rem] font-black leading-none tracking-[0.12em]">{code}</p>
             </div>
           </div>
         </div>
       );
+    }
 
     case "QUESTION":
     case "LOCKED": {
@@ -251,6 +277,7 @@ function StageScreen({
               </div>
             ) : null}
           </div>
+          <ShapeBand size={36} start={3} className="-mb-2 opacity-90" />
         </div>
       );
     }
@@ -372,13 +399,15 @@ function StageScreen({
 
     case "LEADERBOARD":
       return (
-        <div className="stage-board mx-auto flex h-full max-w-5xl flex-col">
-          <h1 className="mb-6 text-center font-headline text-5xl font-black">
-            Leaderboard <span className="text-2xl font-semibold text-muted">after {view.after_question} of {view.total}</span>
-          </h1>
-          <div className="min-h-0 flex-1 overflow-hidden">
-            <Leaderboard rows={view.rows} limit={10} final={view.final} byScore={view.final} />
+        <div className="stage-board mx-auto flex h-full w-full flex-col">
+          <div className="mb-5 flex items-end justify-between gap-6">
+            <h1 className="font-headline text-5xl font-black">Leaderboard</h1>
+            <span className="text-2xl text-muted">after {view.after_question} of {view.total}</span>
           </div>
+          <div className="min-h-0 flex-1 overflow-hidden">
+            <Leaderboard rows={view.rows} limit={10} final={view.final} byScore={view.final} columns={2} />
+          </div>
+          <ShapeBand size={36} start={5} className="mt-4 -mb-2 opacity-90" />
         </div>
       );
 

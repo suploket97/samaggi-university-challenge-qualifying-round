@@ -11,7 +11,7 @@ import { Odometer } from "./Odometer";
  * visibly overtake each other.
  */
 export function Leaderboard({
-  rows: input, limit = 10, highlight, final = false, byScore = false,
+  rows: input, limit = 10, highlight, final = false, byScore = false, columns = 1,
 }: {
   rows: ScoreRow[];
   limit?: number;
@@ -20,6 +20,8 @@ export function Leaderboard({
   final?: boolean;
   /** Position by score alone, "4=" for shared scores, tied teams by name: the tie-break is shown separately. */
   byScore?: boolean;
+  /** 2 = two columns (1–5 left, 6–10 right), as on the big screen. */
+  columns?: 1 | 2;
 }) {
   const scored = byScore ? rowsByScore(input) : null;
   const rows: ScoreRow[] = scored ? scored.map((r) => ({ ...r, rank: r.position })) : input;
@@ -40,15 +42,20 @@ export function Leaderboard({
   const top = Math.max(1, ...rows.map((r) => r.score));
 
   return (
-    <ol className="flex w-full flex-col gap-2">
+    <ol
+      className={cx("w-full gap-2", columns === 2 ? "grid grid-flow-col gap-x-6" : "flex flex-col")}
+      style={columns === 2 ? { gridTemplateRows: `repeat(${Math.ceil(Math.min(limit, rows.length) / 2)}, minmax(0, auto))` } : undefined}
+    >
       {shown.map((r) => {
         const move = r.previous_rank !== null ? r.previous_rank - r.rank : 0;
         // Everyday standings stay near-black; amber marks the leader. The final table gets gold, silver and bronze.
         const place = settled ? r.rank : null;
+        // Everyday standings: the top three rows are navy, as in the design.
+        const topRow = !final && settled && r.rank <= 3;
         const medal = final && place === 1 ? "card-metal-gold"
           : final && place === 2 ? "card-metal-silver"
           : final && place === 3 ? "card-metal-bronze"
-          : r.rank === 1 ? "bg-gold text-ink" : "bg-panel-2 text-fg";
+          : topRow ? "bg-ink/15 text-ink" : "bg-panel-2 text-fg";
         // On the final table the whole row carries the medal colour too.
         const rowTint = final && place !== null && place <= 3
           ? { borderColor: ["#e0b544", "#9aa8b6", "#c08552"][place - 1], boxShadow: `0 0 24px ${["rgb(224 181 68 / .25)", "rgb(154 168 182 / .25)", "rgb(192 133 82 / .25)"][place - 1]}` }
@@ -59,13 +66,14 @@ export function Leaderboard({
             layout
             transition={{ type: "spring", stiffness: 260, damping: 30 }}
             className={cx(
-              "relative flex items-center gap-4 overflow-hidden rounded-2xl border border-line bg-panel px-4 py-3",
+              "relative flex items-center gap-4 overflow-hidden rounded-2xl border-2 px-4 py-3 transition-colors duration-500",
+              topRow ? "border-gold bg-gold text-ink" : "border-line bg-panel",
               highlight === r.team_id && "border-gold",
             )}
             style={rowTint}
           >
             <motion.div
-              className="absolute inset-y-0 left-0 bg-gold/10"
+              className={cx("absolute inset-y-0 left-0", topRow ? "bg-ink/10" : "bg-gold/10")}
               initial={false}
               animate={{ width: settled ? `${(r.score / top) * 100}%` : "0%" }}
               transition={{ duration: 0.9, ease: "easeOut" }}
@@ -79,7 +87,7 @@ export function Leaderboard({
                 {move > 0 ? `▲${move}` : `▼${-move}`}
               </span>
             ) : null}
-            <span className="relative w-24 text-right text-3xl text-fg">
+            <span className={cx("relative w-24 text-right text-3xl", topRow ? "text-ink" : "text-fg")}>
               <Odometer key={`${r.team_id}:${r.previous_score}:${r.score}`} from={r.previous_score ?? 0} value={r.score} delayMs={900} />
             </span>
           </motion.li>

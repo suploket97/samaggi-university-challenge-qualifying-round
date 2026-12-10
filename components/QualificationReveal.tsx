@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { ScoreRow } from "@/lib/game/types";
 import { cx } from "./ui";
 import { Particles } from "./Particles";
+import { Crest, ShapeBand } from "./brand";
 
 /**
  * Stage cinematic: a short build-up, then qualified teams appear one by one
@@ -37,7 +38,7 @@ export function QualificationReveal({ qualified, eliminated, qualifyCount }: { q
 
   if (intro) {
     return (
-      <div className="bg-metal-gold relative -mx-8 -mb-8 grid h-[calc(100%+2rem)] place-items-center overflow-hidden text-center">
+      <div className="bg-metal-gold relative grid h-full place-items-center overflow-hidden text-center">
         <Particles tone="gold" count={40} />
         <div className="relative animate-rise">
           <p className="font-headline text-5xl text-[#f2d27a] md:text-6xl">The top {qualifyCount} going through are…</p>
@@ -47,43 +48,51 @@ export function QualificationReveal({ qualified, eliminated, qualifyCount }: { q
     );
   }
 
-  const cols = total > 12 ? "grid-cols-3" : total > 5 ? "grid-cols-2" : "grid-cols-1";
+  const cols = total > 12 ? "grid-cols-3" : total > 6 ? "grid-cols-2" : "grid-cols-1";
   return (
-    <div className="bg-metal-gold relative -mx-8 -mb-8 flex h-[calc(100%+2rem)] flex-col gap-6 overflow-hidden px-8 pb-8 pt-2">
-      <Particles tone="gold" count={48} />
-      <h2 className="text-metal-gold relative text-center font-headline text-6xl md:text-7xl">Qualified teams</h2>
-      <ol className={cx("mx-auto grid w-full max-w-6xl gap-3", cols)}>
-        {qualified.map((r) =>
-          revealed.has(r.team_id) ? (
-            <li
-              key={r.team_id}
-              className={cx(
-                "relative flex items-center gap-4 rounded-2xl px-5 py-3 animate-pop",
-                // Gold for 1st, silver for 2nd, bronze for 3rd, dark gold-edged cards for everyone else through.
-                r.rank === 1 ? "card-metal-gold" : r.rank === 2 ? "card-metal-silver" : r.rank === 3 ? "card-metal-bronze" : "border border-metal-gold/50 bg-ink/10 text-[#f2d27a]",
-              )}
-            >
-              <span className="font-mono text-2xl">#{r.rank}</span>
-              <span className="flex-1 truncate font-headline text-3xl">{r.name}</span>
-              <span className="font-mono text-xl">{r.score}</span>
-            </li>
-          ) : (
-            <li key={r.team_id} className="relative h-[60px] rounded-2xl border-2 border-dashed border-metal-gold/30" />
-          ),
-        )}
-      </ol>
-      {done && eliminated.length > 0 ? (
-        <div className="relative mx-auto w-full max-w-6xl animate-rise">
-          <p className="mb-3 text-center font-headline text-2xl text-[#c9d3dd]">Not this time</p>
-          <div className="flex flex-wrap justify-center gap-2">
+    <div className="relative grid h-full grid-cols-[minmax(16rem,27%)_minmax(0,1fr)] overflow-hidden">
+      {/* Left: the navy panel from the design, with the crest. The gold particles keep falling here. */}
+      <div className="bg-metal-gold relative flex min-h-0 flex-col overflow-hidden px-10 pt-10">
+        <Particles tone="gold" count={28} />
+        <div className="relative flex flex-1 flex-col justify-center gap-5">
+          <Crest size={130} className="rounded-full bg-ink p-2" />
+          <p className="text-base font-bold uppercase tracking-[0.18em] text-[#c9d3dd]">Qualifying round · final</p>
+          <h2 className="font-headline text-6xl leading-[1.02] text-ink">Qualified teams</h2>
+          <p className="text-xl leading-snug text-[#c9d3dd]">Top {qualifyCount} go through to the buzzer rounds.</p>
+        </div>
+        <ShapeBand size={80} on="navy" start={2} className="relative -mx-10" />
+      </div>
+      <div className="flex min-h-0 flex-col justify-center gap-6 px-12 py-8">
+        <ol className={cx("grid w-full gap-4", cols)}>
+          {qualified.map((r) =>
+            revealed.has(r.team_id) ? (
+              <li
+                key={r.team_id}
+                className={cx(
+                  "relative flex items-center gap-6 rounded-2xl border-[3px] border-gold px-7 py-4 animate-pop",
+                  r.rank === 1 ? "bg-gold text-ink" : "bg-panel text-fg",
+                )}
+              >
+                <span className="font-mono text-3xl">#{r.rank}</span>
+                <span className="flex-1 truncate font-headline text-4xl">{r.name}</span>
+                <span className="font-mono text-2xl">{r.score}</span>
+              </li>
+            ) : (
+              <li key={r.team_id} className="relative h-[4.6rem] rounded-2xl border-2 border-dashed border-line" />
+            ),
+          )}
+        </ol>
+        {done && eliminated.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-2 animate-rise">
+            <span className="mr-2 text-sm font-bold uppercase tracking-[0.18em] text-muted">Not this time</span>
             {eliminated.map((r) => (
-              <span key={r.team_id} className="rounded-full border border-line bg-ink/80 px-3 py-1 text-muted">
+              <span key={r.team_id} className="rounded-full bg-sand px-3 py-1 text-sm font-semibold text-slate-ink">
                 <span className="font-mono">#{r.rank}</span> {r.name}
               </span>
             ))}
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </div>
   );
 }
